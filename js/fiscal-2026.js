@@ -151,7 +151,7 @@
     const rn = rendimientoNeto;
     if (rn <= 14852) return 7302;
     if (rn <= 17673.52) return Math.max(0, 7302 - 1.75 * (rn - 14852));
-    if (rn <= 19747.5) return Math.max(0, 2364.34 - 1.5 * (rn - 17673.52));
+    if (rn <= 19747.5) return Math.max(0, 2364.34 - 1.14 * (rn - 17673.52));
     return 0;
   }
   // Deducción RDL 5/2026 para rendimientos del trabajo cercanos al SMI
@@ -160,6 +160,13 @@
     if (ri <= SMI.anual) return 590.89;
     if (ri >= 20048.45) return 0;
     return Math.max(0, 590.89 - 0.2 * (ri - SMI.anual));
+  }
+
+  // RDL 38/2026 (convalidado, BOE 28-11-2026), con efectos desde el 1-1-2027
+  function deduccionSMI2027(ri) {
+    if (ri <= 18004) return 1033.58;
+    if (ri >= 23171.89) return 0;
+    return Math.max(0, 1033.58 - 0.2 * (ri - 18004));
   }
 
   /* IRPF anual de un asalariado (declaración) */
@@ -192,6 +199,8 @@
     const base = Math.max(0, rn - 2000 - reduccionTrabajo(rn));
     const minimo = minimoPersonalFamiliar({ edad: o.edad, hijos, menores3: o.menores3, discapacidad: o.discapacidad, hijosCompartidos: o.hijosCompartidos });
     let cuota = Math.max(0, aplicarEscala(base, ESCALA_GENERAL) - aplicarEscala(Math.min(minimo, base), ESCALA_GENERAL));
+    // Desde 2027 la cuota de retención se minora con la deducción por rendimientos del trabajo (art. 85.3 RIRPF, RDL 38/2026), antes del límite del 43 % (art. 85.4)
+    if (o.ejercicio === 2027) cuota = Math.max(0, cuota - deduccionSMI2027(brutoAnual));
     // Límite: la retención no puede superar el 43 % del exceso sobre el límite excluyente
     cuota = Math.min(cuota, 0.43 * (brutoAnual - lim));
     const tipo = brutoAnual > 0 ? cuota / brutoAnual : 0;
@@ -299,7 +308,7 @@
     RETA, rendimientoComputableReta, tramoReta, cuotaReta,
     RG, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
-    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI,
+    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027,
     irpfAsalariadoAnual, irpfActividadAnual, tipoRetencionNomina, LIMITES_RETENCION,
     IS, tiposIS, cuotaISMicro,
     INTERES_DEMORA, INTERES_LEGAL, recargoExtemporaneo, PLAZOS,
