@@ -105,6 +105,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .modalidad-selector{display:flex;gap:8px;margin:.75rem 0}
 .mod-btn{flex:1;padding:.625rem;border:1px solid var(--border2);border-radius:8px;font-size:13px;font-weight:500;background:var(--white);color:var(--ink2);cursor:pointer;text-align:center;transition:all .15s}
 .mod-btn.active{background:var(--green);color:var(--white);border-color:var(--green)}
+@media(max-width:640px){nav{padding:0 1rem}.nav-badge{display:none}.btn-nav{padding:6px 9px;font-size:12px;white-space:nowrap}.nav-actions{gap:6px}}
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -112,7 +113,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="/">
     <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#22a07a" stroke-width="3"/><path d="M50 18C38 18 28 28 28 40L28 57 22 63 22 66 78 66 78 63 72 57 72 40C72 28 62 18 50 18Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/><ellipse cx="50" cy="70" rx="8" ry="8" stroke="white" stroke-width="2.5" fill="none"/><circle cx="74" cy="22" r="13" fill="#f59e0b"/><text x="74" y="27" font-family="Arial" font-size="15" font-weight="700" fill="white" text-anchor="middle">!</text></svg>
     NormaAlerta <span class="nav-badge">Calculadora fiscal</span>
   </a>
@@ -147,9 +148,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     </div>
     <div class="section-body">
       <div class="id-grid">
-        <div class="id-field"><label>Ejercicio</label><input type="text" id="ejercicio" value="2026"></div>
+        <div class="id-field"><label>Ejercicio</label><input type="text" id="ejercicio" value="2026" oninput="calc()"></div>
         <div class="id-field"><label>Período</label>
-          <select id="periodo">
+          <select id="periodo" onchange="calc()">
             <option value="1T">1T — Enero a marzo</option>
             <option value="2T">2T — Enero a junio</option>
             <option value="3T">3T — Enero a septiembre</option>
@@ -205,7 +206,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
             <td><div class="input-wrap"><input type="number" id="c03" value="0" min="0" step="0.01" oninput="calc()"><span class="input-euro">€</span></div></td>
           </tr>
           <tr id="row-simp" style="display:none">
-            <td><div class="row-label">Gastos de difícil justificación 5% (solo Est. Simplificada)</div><div class="row-info">5% del rendimiento neto positivo, máximo 2.000 € al año (art. 30.2 RIRPF). Se incluyen en la casilla 02</div></td>
+            <td><div class="row-label">Gastos de difícil justificación (solo Est. Simplificada)</div><div class="row-info">4T de 2026: 10% del rendimiento neto de todo el año, máximo 3.000 € (RDL 43/2026, en vigor y pendiente de convalidar el 22 de diciembre). Resto de trimestres: 5%, máximo 2.000 €. Se incluyen en la casilla 02</div></td>
             <td><div class="row-casilla">02 (parte)</div></td>
             <td><div class="auto-val" id="c04b">0,00 €</div></td>
           </tr>
@@ -328,7 +329,8 @@ function calc(){
   const previo=ing-gtos-amor;
   let gastos_dj=0;
   if(modalidad==='simplificada' && previo>0){
-    gastos_dj=Math.min(previo*0.05, 2000);
+    const G=NA2026.gdj(document.getElementById('ejercicio').value, document.getElementById('periodo').value);
+    gastos_dj=Math.min(previo*G.pct, G.limiteAnual);
   }
   set('c04b',gastos_dj);
   const gastos_total=gtos+amor+gastos_dj;           // casilla 02

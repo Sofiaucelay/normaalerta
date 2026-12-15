@@ -148,7 +148,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <body>
 
 <nav>
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="/">
     <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#22a07a" stroke-width="3"/><path d="M50 18C38 18 28 28 28 40L28 57 22 63 22 66 78 66 78 63 72 57 72 40C72 28 62 18 50 18Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/><ellipse cx="50" cy="70" rx="8" ry="8" stroke="white" stroke-width="2.5" fill="none"/><circle cx="74" cy="22" r="13" fill="#f59e0b"/><text x="74" y="27" font-family="Arial" font-size="15" font-weight="700" fill="white" text-anchor="middle">!</text></svg>
     NormaAlerta <span class="nav-badge">Herramienta fiscal</span>
   </a>
@@ -247,7 +247,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         </div>
       </div>
       <div class="info-box blue" style="margin-top:.75rem">
-        ℹ️ <span>En <strong>Estimación Directa Simplificada</strong> se aplica automáticamente un 5% adicional de gastos de difícil justificación (máx. 2.000€/año) sobre el rendimiento neto previo.</span>
+        ℹ️ <span>En <strong>Estimación Directa Simplificada</strong> se aplica automáticamente un 5% adicional de gastos de difícil justificación (máx. 2.000€/año) sobre el rendimiento neto previo. Es el cálculo que sirve para decidir tu régimen de 2027. Solo en 2026 sube al 10% (máx. 3.000€), y la reducción general de módulos también pasa del 5% al 10% (RDL 43/2026).</span>
       </div>
     </div>
   </div>
@@ -478,7 +478,7 @@ function calcular(){
     cardED.className='comp-card loser';
     document.getElementById('ed-total').className='comp-fila-val total loser';
     recTitulo.textContent='El régimen de módulos es tu mejor opción';
-    recTexto.innerHTML=`Con tus datos actuales, los módulos te suponen un ahorro de <strong>${fmt(diff)} al año</strong>. Esto ocurre cuando tus gastos reales son bajos en relación a los ingresos. <strong>Ventaja adicional:</strong> en módulos no necesitas justificar gastos ni llevar contabilidad compleja, y la cuota es predecible. <strong>Recuerda:</strong> debes comprobar que no superas los límites de facturación del régimen (en 2026: 250.000 € de ingresos totales, 125.000 € facturados a empresarios o profesionales y 250.000 € de compras. Para 2027, si no se aprueba una nueva prórroga, vuelven a 150.000 €, 75.000 € y 150.000 €; la renuncia a módulos para 2027 se presenta con el modelo 036 hasta el 31 de diciembre de 2026).`;
+    recTexto.innerHTML=`Con tus datos actuales, los módulos te suponen un ahorro de <strong>${fmt(diff)} al año</strong>. Esto ocurre cuando tus gastos reales son bajos en relación a los ingresos. <strong>Ventaja adicional:</strong> en módulos no necesitas justificar gastos ni llevar contabilidad compleja, y la cuota es predecible. <strong>Recuerda:</strong> debes comprobar que no superas los límites de facturación del régimen (en 2026: 250.000 € de ingresos totales, 125.000 € facturados a empresarios o profesionales y 250.000 € de compras. El Real Decreto-ley 43/2026 mantiene esos límites en 2027, pero el Congreso tiene que convalidarlo el 22 de diciembre; si no lo hace, volverían a 150.000 €, 75.000 € y 150.000 €. La renuncia a módulos para 2027 se presenta con el modelo 036 hasta el 31 de diciembre de 2026).`;
   }
 
   document.getElementById('resultado').className='resultado visible';

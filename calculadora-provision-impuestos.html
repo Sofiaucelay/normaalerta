@@ -318,8 +318,9 @@ function calcular(){
   // Rendimiento neto del mes
   const rn_mes = Math.max(0, facturacion - gastos_totales);
 
-  // Gastos de difícil justificación (estimación directa simplificada): 5 % del rendimiento neto, máx. 2.000 €/año
-  const gdj_mes = Math.min(rn_mes * F.GDJ.pct, F.GDJ.limiteAnual/12);
+  // Gastos de difícil justificación (estimación directa simplificada): 10 % máx. 3.000 € en 2026 (RDL 43/2026); 5 % máx. 2.000 € desde 2027
+  const G = F.gdj();
+  const gdj_mes = Math.min(rn_mes * G.pct, G.limiteAnual/12);
   const rn_neto = Math.max(0, rn_mes - gdj_mes);
 
   // IRPF que pagarás de verdad (tipo efectivo que indica el usuario)

@@ -3,12 +3,15 @@
    Archivo único con todas las cifras normativas que usan las herramientas.
    Para actualizar a un nuevo ejercicio, se cambia SOLO este archivo.
 
-   Fuentes (revisado 23-nov-2026):
+   Fuentes (revisado 15-dic-2026):
    - Orden PJC/297/2026, de 30 de marzo (BOE 31-03-2026): bases y tipos de
      cotización 2026 (RETA y Régimen General).
    - Ley 35/2006 IRPF y RD 439/2007 RIRPF (escala, mínimos, art. 20, art. 85).
    - RDL 5/2026 (convalidado): deducción IRPF perceptores de SMI.
    - RD 126/2026: SMI 2026 = 1.221 €/mes x 14.
+   - RDL 43/2026, de 24 de noviembre (BOE 25-11-2026): difícil justificación 2026 al 10 %, máx. 3.000 €.
+     EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026). Si se deroga: GDJ_POR_EJERCICIO[2026]
+     vuelve a { pct: 0.05, limiteAnual: 2000 }.
    - Ley 27/2014 LIS art. 29 y DT 44ª (redacción Ley 7/2024): tipos IS.
    - Ley 58/2003 LGT art. 26 y 27 (redacción Ley 11/2021): recargos e intereses.
    - Presupuestos 2023 prorrogados: interés de demora 4,0625 %.
@@ -94,6 +97,9 @@
 
   /* ---------------- SMI ---------------- */
   const SMI = { mensual: 1221, pagas: 14, anual: 17094 };
+  // 2027: RD 1013/2026 (BOE 19-11-2026). MEI 2027: 1 % (0,83 empresa + 0,17 trabajador)
+  const SMI_2027 = { mensual: 1286, pagas: 14, anual: 18004 };
+  const MEI_2027 = { empresa: 0.0083, trabajador: 0.0017 };
 
   /* ---------------- IRPF ---------------- */
   // Escala general (estatal + autonómica tipo, la misma que usa la escala de retenciones art. 85 RIRPF).
@@ -145,7 +151,7 @@
     const rn = rendimientoNeto;
     if (rn <= 14852) return 7302;
     if (rn <= 17673.52) return Math.max(0, 7302 - 1.75 * (rn - 14852));
-    if (rn <= 19747.5) return Math.max(0, 2364.34 - 1.5 * (rn - 17673.52));
+    if (rn <= 19747.5) return Math.max(0, 2364.34 - 1.14 * (rn - 17673.52));
     return 0;
   }
   // Deducción RDL 5/2026 para rendimientos del trabajo cercanos al SMI
@@ -154,6 +160,13 @@
     if (ri <= SMI.anual) return 590.89;
     if (ri >= 20048.45) return 0;
     return Math.max(0, 590.89 - 0.2 * (ri - SMI.anual));
+  }
+
+  // RDL 38/2026 (convalidado, BOE 28-11-2026), con efectos desde el 1-1-2027
+  function deduccionSMI2027(ri) {
+    if (ri <= 18004) return 1033.58;
+    if (ri >= 23171.89) return 0;
+    return Math.max(0, 1033.58 - 0.2 * (ri - 18004));
   }
 
   /* IRPF anual de un asalariado (declaración) */
@@ -186,6 +199,8 @@
     const base = Math.max(0, rn - 2000 - reduccionTrabajo(rn));
     const minimo = minimoPersonalFamiliar({ edad: o.edad, hijos, menores3: o.menores3, discapacidad: o.discapacidad, hijosCompartidos: o.hijosCompartidos });
     let cuota = Math.max(0, aplicarEscala(base, ESCALA_GENERAL) - aplicarEscala(Math.min(minimo, base), ESCALA_GENERAL));
+    // Desde 2027 la cuota de retención se minora con la deducción por rendimientos del trabajo (art. 85.3 RIRPF, RDL 38/2026), antes del límite del 43 % (art. 85.4)
+    if (o.ejercicio === 2027) cuota = Math.max(0, cuota - deduccionSMI2027(brutoAnual));
     // Límite: la retención no puede superar el 43 % del exceso sobre el límite excluyente
     cuota = Math.min(cuota, 0.43 * (brutoAnual - lim));
     const tipo = brutoAnual > 0 ? cuota / brutoAnual : 0;
@@ -268,6 +283,18 @@
     return SANCION_198.autoliquidacion * f;
   }
 
+  /* ---------------- Gastos de difícil justificación (EDS) ---------------- */
+  // General: 5 %, máx. 2.000 € (art. 30.2.4ª RIRPF). Solo 2026: 10 %, máx. 3.000 € (RDL 43/2026).
+  // En el modelo 130 el 10 % se aplica en el 4T de 2026; del 1T al 3T regía el 5 %.
+  const GDJ_GENERAL = { pct: 0.05, limiteAnual: 2000 };
+  const GDJ_POR_EJERCICIO = { 2026: { pct: 0.10, limiteAnual: 3000 } };
+  // Sin ejercicio: usa el año en curso (el 1 de enero de 2027 vuelve solo al 5 %).
+  function gdj(ejercicio, trimestre) {
+    const y = parseInt(ejercicio, 10) || new Date().getFullYear();
+    if (y === 2026 && trimestre && trimestre !== '4T') return GDJ_GENERAL;
+    return GDJ_POR_EJERCICIO[y] || GDJ_GENERAL;
+  }
+
   /* ---------------- Plazos ---------------- */
   const PLAZOS = {
     trimestral: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '30 de enero' }, // 303 y 130
@@ -277,17 +304,17 @@
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
   const API = {
-    ejercicio: 2026, revisado: '2026-11-23',
+    ejercicio: 2026, revisado: '2026-12-15',
     RETA, rendimientoComputableReta, tramoReta, cuotaReta,
-    RG, solidaridadMensual, SMI,
+    RG, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
-    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI,
+    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027,
     irpfAsalariadoAnual, irpfActividadAnual, tipoRetencionNomina, LIMITES_RETENCION,
     IS, tiposIS, cuotaISMicro,
     INTERES_DEMORA, INTERES_LEGAL, recargoExtemporaneo, PLAZOS,
     parseFecha, sumarMeses, diasEntre, recargoPorFechas,
     SANCION_198, REDUCCION_CONFORMIDAD, REDUCCION_PRONTO_PAGO, sancion198,
-    GDJ: { pct: 0.05, limiteAnual: 2000 },   // art. 30.2.4ª RIRPF (EDS); 10 % solo Ceuta en 2026 (RDL 22/2026)
+    gdj, GDJ_POR_EJERCICIO,
     PAGO_FRACCIONADO_130: 0.20,              // art. 110 RIRPF
     TIPOS_IVA: [0.21, 0.10, 0.04, 0],
     round2,
