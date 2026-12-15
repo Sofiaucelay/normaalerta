@@ -180,7 +180,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         </tfoot>
       </table>
       <button class="btn-add" onclick="addInmueble()">+ Añadir inmueble</button>
-      <div style="font-size:12px;color:var(--ink3);margin-top:.5rem">Puedes añadir tantos inmuebles como necesites. Marca "Exento" si el arrendador ha acreditado exención (certificado AEAT).</div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:.5rem">Puedes añadir tantos inmuebles como necesites. Marca "Exento" si el arrendador ha acreditado exención (certificado AEAT): ese alquiler no se suma en las casillas 01 a 03.</div>
     </div>
   </div>
 
@@ -276,8 +276,9 @@ function calcInmuebles(){
     const ret=exento?0:renta*tipo;
     const el=document.getElementById(`inm-ret-${i}`);
     if(el) el.textContent=fmt(ret);
-    if(renta>0) numPerc++;
-    totRentas+=renta; totRet+=exento?0:ret;
+    // Los alquileres exentos de retención no se declaran en el 115
+    if(renta>0 && !exento) numPerc++;
+    if(!exento){ totRentas+=renta; totRet+=ret; }
   }
   set('tot-rentas',totRentas); set('tot-ret',totRet);
   document.getElementById('tot-ret-label').textContent=fmt(totRet);
