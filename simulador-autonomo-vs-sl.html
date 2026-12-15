@@ -363,9 +363,10 @@ function calcular(){
   const cuota_ss_mes = F.cuotaReta(tramo_auto.baseMin);
   const cuota_ss_anual = cuota_ss_mes * 12;
 
-  // IRPF autónomo: beneficio − cuota SS (deducible) − 5 % difícil justificación (máx. 2.000 €), con mínimo personal
+  // IRPF autónomo: beneficio − cuota SS (deducible) − difícil justificación del año en curso, con mínimo personal
   const rn_auto = Math.max(0, beneficio - cuota_ss_anual);
-  const base_irpf_auto = Math.max(0, rn_auto - Math.min(rn_auto * 0.05, 2000));
+  const G = F.gdj();
+  const base_irpf_auto = Math.max(0, rn_auto - Math.min(rn_auto * G.pct, G.limiteAnual));
   const irpf_auto = F.irpfActividadAnual(base_irpf_auto, {});
   const neto_autonomo = beneficio - cuota_ss_anual - irpf_auto;
 

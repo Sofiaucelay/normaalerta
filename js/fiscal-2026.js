@@ -3,12 +3,15 @@
    Archivo único con todas las cifras normativas que usan las herramientas.
    Para actualizar a un nuevo ejercicio, se cambia SOLO este archivo.
 
-   Fuentes (revisado 23-nov-2026):
+   Fuentes (revisado 15-dic-2026):
    - Orden PJC/297/2026, de 30 de marzo (BOE 31-03-2026): bases y tipos de
      cotización 2026 (RETA y Régimen General).
    - Ley 35/2006 IRPF y RD 439/2007 RIRPF (escala, mínimos, art. 20, art. 85).
    - RDL 5/2026 (convalidado): deducción IRPF perceptores de SMI.
    - RD 126/2026: SMI 2026 = 1.221 €/mes x 14.
+   - RDL 43/2026, de 24 de noviembre (BOE 25-11-2026): difícil justificación 2026 al 10 %, máx. 3.000 €.
+     EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026). Si se deroga: GDJ_POR_EJERCICIO[2026]
+     vuelve a { pct: 0.05, limiteAnual: 2000 }.
    - Ley 27/2014 LIS art. 29 y DT 44ª (redacción Ley 7/2024): tipos IS.
    - Ley 58/2003 LGT art. 26 y 27 (redacción Ley 11/2021): recargos e intereses.
    - Presupuestos 2023 prorrogados: interés de demora 4,0625 %.
@@ -268,6 +271,18 @@
     return SANCION_198.autoliquidacion * f;
   }
 
+  /* ---------------- Gastos de difícil justificación (EDS) ---------------- */
+  // General: 5 %, máx. 2.000 € (art. 30.2.4ª RIRPF). Solo 2026: 10 %, máx. 3.000 € (RDL 43/2026).
+  // En el modelo 130 el 10 % se aplica en el 4T de 2026; del 1T al 3T regía el 5 %.
+  const GDJ_GENERAL = { pct: 0.05, limiteAnual: 2000 };
+  const GDJ_POR_EJERCICIO = { 2026: { pct: 0.10, limiteAnual: 3000 } };
+  // Sin ejercicio: usa el año en curso (el 1 de enero de 2027 vuelve solo al 5 %).
+  function gdj(ejercicio, trimestre) {
+    const y = parseInt(ejercicio, 10) || new Date().getFullYear();
+    if (y === 2026 && trimestre && trimestre !== '4T') return GDJ_GENERAL;
+    return GDJ_POR_EJERCICIO[y] || GDJ_GENERAL;
+  }
+
   /* ---------------- Plazos ---------------- */
   const PLAZOS = {
     trimestral: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '30 de enero' }, // 303 y 130
@@ -277,7 +292,7 @@
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
   const API = {
-    ejercicio: 2026, revisado: '2026-11-23',
+    ejercicio: 2026, revisado: '2026-12-15',
     RETA, rendimientoComputableReta, tramoReta, cuotaReta,
     RG, solidaridadMensual, SMI,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
@@ -287,7 +302,7 @@
     INTERES_DEMORA, INTERES_LEGAL, recargoExtemporaneo, PLAZOS,
     parseFecha, sumarMeses, diasEntre, recargoPorFechas,
     SANCION_198, REDUCCION_CONFORMIDAD, REDUCCION_PRONTO_PAGO, sancion198,
-    GDJ: { pct: 0.05, limiteAnual: 2000 },   // art. 30.2.4ª RIRPF (EDS); 10 % solo Ceuta en 2026 (RDL 22/2026)
+    gdj, GDJ_POR_EJERCICIO,
     PAGO_FRACCIONADO_130: 0.20,              // art. 110 RIRPF
     TIPOS_IVA: [0.21, 0.10, 0.04, 0],
     round2,

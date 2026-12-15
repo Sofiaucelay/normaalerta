@@ -209,7 +209,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         <div class="field">
           <label>Salario bruto anual</label>
           <input type="number" id="asal-bruto" value="38000" min="0" step="500" oninput="calcular()">
-          <span class="input-note">SMI 2026: 14.652€/año (1.221€/mes × 12)</span>
+          <span class="input-note">SMI 2026: 17.094€/año (1.221€ × 14 pagas). En 2027: 18.004€</span>
         </div>
         <div class="field">
           <label>Número de pagas</label>
@@ -278,7 +278,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         <div class="comp-row"><span class="cr-label">Ingresos brutos</span><span class="cr-val" id="a-ingresos">—</span></div>
         <div class="comp-row"><span class="cr-label">− Gastos deducibles</span><span class="cr-val negativo" id="a-gastos">—</span></div>
         <div class="comp-row"><span class="cr-label">− Cuota SS autónomo (anual)</span><span class="cr-val negativo" id="a-cuota">—</span></div>
-        <div class="comp-row"><span class="cr-label">− Gastos difícil justif. (5%, máx 2.000€)</span><span class="cr-val negativo" id="a-dj">—</span></div>
+        <div class="comp-row"><span class="cr-label">− Gastos de difícil justificación</span><span class="cr-val negativo" id="a-dj">—</span></div>
         <div class="comp-row"><span class="cr-label">= Rdto. neto (base IRPF)</span><span class="cr-val" id="a-rdto">—</span></div>
         <div class="comp-row"><span class="cr-label">− IRPF estimado</span><span class="cr-val negativo" id="a-irpf">—</span></div>
         <div class="comp-row"><span class="cr-label">− Cuota SS (ya incluida arriba)</span><span class="cr-val" style="color:var(--ink3)">Incluida</span></div>
@@ -402,8 +402,9 @@ function calcular(){
 
   // Rdto. previo
   const aut_rdto_previo = Math.max(0, aut_ing - aut_gtos - aut_cuota_anual);
-  // Gastos difícil justificación 5% máx 2.000€ (solo en ED Simplificada)
-  const aut_dj = Math.min(aut_rdto_previo * 0.05, 2000);
+  // Gastos de difícil justificación del año en curso (solo en ED Simplificada)
+  const G = F.gdj();
+  const aut_dj = Math.min(aut_rdto_previo * G.pct, G.limiteAnual);
   const aut_rdto_neto = Math.max(0, aut_rdto_previo - aut_dj);
 
   // IRPF autónomo

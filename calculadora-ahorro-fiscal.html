@@ -559,6 +559,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 
 </div>
 
+<script src="/js/fiscal-2026.js"></script>
 <script>
 function fmt(n){ return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'; }
 function fmtN(n){ return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -614,8 +615,9 @@ function calcular(){
   let gdj = 0;
   let gdj_texto = '';
   if(regimen === 'simplificada'){
-    gdj = Math.min(rn_previo * 0.05, 2000);
-    gdj_texto = `5% sobre ${fmt(rn_previo)} de rendimiento neto = ${fmt(gdj)} (máximo 2.000€/año). Art. 30.2 RIRPF.`;
+    const G = NA2026.gdj(2026);
+    gdj = Math.min(rn_previo * G.pct, G.limiteAnual);
+    gdj_texto = `10% sobre ${fmt(rn_previo)} de rendimiento neto = ${fmt(gdj)} (máximo 3.000€ en 2026). RDL 43/2026, en vigor y pendiente de convalidar el 22 de diciembre.`;
   } else {
     gdj_texto = 'No aplica en Estimación Directa Normal.';
   }
@@ -663,7 +665,7 @@ function calcular(){
     { nombre:'Seguro de salud', gasto: v('g_seg_total'),       pct: `${fmtN(limite_seg)}€ máx.`,         ded: r_seg },
     { nombre:'Material de oficina', gasto: v('g_mat'),          pct: '100%',                    ded: r_mat },
     { nombre:'Otros gastos prof.', gasto: v('g_otros'),        pct: '100%',                    ded: r_otros },
-    { nombre:'Gastos difícil justif.', gasto: 0,               pct: '5% RN (máx. 2.000€)',     ded: gdj },
+    { nombre:'Gastos difícil justif.', gasto: 0,               pct: '10% RN (máx. 3.000€)',     ded: gdj },
   ];
 
   const tbody = document.getElementById('desglose-tbody');
