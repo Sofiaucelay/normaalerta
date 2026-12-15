@@ -97,6 +97,9 @@
 
   /* ---------------- SMI ---------------- */
   const SMI = { mensual: 1221, pagas: 14, anual: 17094 };
+  // 2027: RD 1013/2026 (BOE 19-11-2026). MEI 2027: 1 % (0,83 empresa + 0,17 trabajador)
+  const SMI_2027 = { mensual: 1286, pagas: 14, anual: 18004 };
+  const MEI_2027 = { empresa: 0.0083, trabajador: 0.0017 };
 
   /* ---------------- IRPF ---------------- */
   // Escala general (estatal + autonómica tipo, la misma que usa la escala de retenciones art. 85 RIRPF).
@@ -294,7 +297,7 @@
   const API = {
     ejercicio: 2026, revisado: '2026-12-15',
     RETA, rendimientoComputableReta, tramoReta, cuotaReta,
-    RG, solidaridadMensual, SMI,
+    RG, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
     cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI,
     irpfAsalariadoAnual, irpfActividadAnual, tipoRetencionNomina, LIMITES_RETENCION,

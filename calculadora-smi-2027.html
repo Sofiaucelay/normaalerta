@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora SMI 2027: ¿Cuánto Sube el Sueldo y el Coste? | NormaAlerta</title>
+  <meta name="description" content="Comprueba si el salario de tu empleado llega al SMI de 2027 (1.286 € al mes en 14 pagas) y cuánto te sube el coste con Seguridad Social. Jornada completa o parcial.">
+  <meta name="keywords" content="smi 2027, calculadora smi 2027, subida salario mínimo 2027, coste empresa smi 2027, smi 2027 media jornada, smi 2027 12 pagas">
+  <meta name="author" content="NormaAlerta">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://normaalerta.com/calculadora-smi-2027.html">
+  <meta property="og:title" content="Calculadora SMI 2027: ¿Cuánto Sube el Sueldo y el Coste? | NormaAlerta">
+  <meta property="og:description" content="Comprueba si el salario de tu empleado llega al SMI de 2027 (1.286 € al mes en 14 pagas) y cuánto te sube el coste con Seguridad Social. Jornada completa o parcial.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://normaalerta.com/calculadora-smi-2027.html">
+  <meta property="og:site_name" content="NormaAlerta">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora SMI 2027: ¿Cuánto Sube el Sueldo y el Coste? | NormaAlerta">
+  <meta name="twitter:description" content="Comprueba si el salario de tu empleado llega al SMI de 2027 (1.286 € al mes en 14 pagas) y cuánto te sube el coste con Seguridad Social. Jornada completa o parcial.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1a7a4a;--green-mid:#22a07a;--green-light:#e0f0ea;--green-dark:#0f5235;
+  --ink:#1c1b18;--ink2:#4a4944;--ink3:#8c8b84;
+  --paper:#f7f5ee;--paper2:#edeae0;--white:#ffffff;
+  --border:rgba(28,27,24,0.1);--border2:rgba(28,27,24,0.18);
+  --amber:#f59e0b;--amber-light:#fef3c7;--red:#dc2626;--red-light:#fef2f2;--blue-light:#eff6ff;
+  --orange:#ea580c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-size:17px;font-weight:500;color:var(--white);display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:24px;height:24px}
+.nav-badge{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7)}
+.page{max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.page-header{margin-bottom:2rem;text-align:center}
+.modelo-badge{display:inline-block;background:var(--green);color:var(--white);font-size:12px;font-weight:500;padding:4px 12px;border-radius:6px;font-family:'DM Mono',monospace;margin-bottom:.75rem}
+.page-title{font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;letter-spacing:-.5px;margin-bottom:.5rem}
+.page-title em{font-style:italic;color:var(--green)}
+.page-subtitle{font-size:14px;color:var(--ink3);max-width:520px;margin:0 auto}
+.section{background:var(--white);border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden}
+.section-header{padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.section-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--green-light)}
+.section-title{font-size:15px;font-weight:500;flex:1}
+.section-subtitle{font-size:12px;color:var(--ink3);margin-top:1px}
+.section-body{padding:1.25rem}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:500;color:var(--ink3)}
+.field-wrap{position:relative}
+.field-wrap input{padding:.55rem 2.25rem .55rem .75rem;border:1px solid var(--border2);border-radius:8px;font-size:14px;font-family:'DM Mono',monospace;color:var(--ink);background:var(--white);outline:none;transition:border-color .15s;width:100%;text-align:right}
+.field-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,122,74,.1)}
+.field-wrap .suffix{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink3);pointer-events:none}
+.field select{padding:.55rem .75rem;border:1px solid var(--border2);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);outline:none;width:100%}
+.input-note{font-size:11px;color:var(--ink3);font-style:italic;margin-top:2px}
+.info-box{border-radius:8px;padding:.75rem 1rem;margin:.75rem 0;font-size:12px;display:flex;gap:8px;align-items:flex-start}
+.info-box.amber{background:var(--amber-light);border:1px solid rgba(245,158,11,.3);color:#92400e}
+.info-box.green{background:var(--green-light);border:1px solid rgba(26,122,74,.2);color:var(--green-dark)}
+.info-box.blue{background:var(--blue-light);border:1px solid rgba(37,99,235,.2);color:#1e40af}
+.info-box.red{background:var(--red-light);border:1px solid rgba(220,38,38,.2);color:#991b1b}
+
+/* RESULTADO */
+.resultado{background:var(--ink);border-radius:14px;padding:1.75rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.resultado::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(34,160,122,.06)}
+.res-label{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.375rem}
+.res-num{font-family:'DM Mono',monospace;font-size:44px;font-weight:500;color:#4ade80;line-height:1;margin-bottom:.25rem}
+.res-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:1.5rem}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.rc{background:rgba(255,255,255,.07);border-radius:8px;padding:.75rem}
+.rc-label{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:3px}
+.rc-val{font-size:14px;font-weight:500;font-family:'DM Mono',monospace;color:rgba(255,255,255,.9)}
+.rc-val.verde{color:#4ade80}
+.rc-val.rojo{color:#fca5a5}
+.btn-reset{display:inline-flex;align-items:center;gap:6px;padding:.5rem 1rem;border-radius:8px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;border:none;background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.2)}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th{font-size:12px;font-weight:500;color:var(--ink3);text-align:right;padding:.5rem .4rem;border-bottom:1px solid var(--border2)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td{padding:.6rem .4rem;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+.cmp tr.tot td{font-weight:500;border-bottom:none}
+.lista{padding-left:1.1rem;font-size:14px}.lista li{margin-bottom:.45rem}.lista a{color:var(--green)}
+.revisado{font-size:12px;color:var(--ink3);text-align:center;margin-top:1rem}
+.info-box{font-size:13px}
+@media(max-width:640px){
+  .res-num{font-size:28px}
+  table.cmp{font-size:12px}
+  .cmp th,.cmp td{padding-left:.2rem;padding-right:.2rem}
+  .input-grid{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/js/cta.js"></script>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#22a07a" stroke-width="3"/><path d="M50 18C38 18 28 28 28 40L28 57 22 63 22 66 78 66 78 63 72 57 72 40C72 28 62 18 50 18Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/><ellipse cx="50" cy="70" rx="8" ry="8" stroke="white" stroke-width="2.5" fill="none"/></svg>
+    NormaAlerta <span class="nav-badge">Calculadora laboral</span>
+  </a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="modelo-badge">SALARIO MÍNIMO 2027</div>
+    <h1 class="page-title">¿Cuánto te afecta la subida<br>del <em>salario mínimo</em>?</h1>
+    <p class="page-subtitle">Desde el 1 de enero de 2027 el SMI es de 1.286 € al mes en 14 pagas. Comprueba si el sueldo llega y cuánto sube el coste para la empresa.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon">💶</div><div><div class="section-title">El sueldo actual</div><div class="section-subtitle">Datos de una persona empleada</div></div></div>
+    <div class="section-body">
+      <div class="input-grid">
+        <div class="field"><label for="bruto">Salario bruto de cada paga</label>
+          <div class="field-wrap"><input type="number" id="bruto" value="1221" min="0" step="1" oninput="calcular()"><span class="suffix">€</span></div>
+          <span class="input-note">Salario base y complementos, sin dietas ni horas extra</span></div>
+        <div class="field"><label for="pagas">Pagas al año</label>
+          <select id="pagas" onchange="calcular()"><option value="14">14 pagas</option><option value="12">12 pagas (extras prorrateadas)</option></select></div>
+        <div class="field"><label for="horas">Horas semanales que trabaja</label>
+          <div class="field-wrap"><input type="number" id="horas" value="40" min="1" max="40" step="0.5" oninput="calcular()"><span class="suffix">h</span></div></div>
+        <div class="field"><label for="completa">Horas de la jornada completa</label>
+          <div class="field-wrap"><input type="number" id="completa" value="40" min="1" max="40" step="0.5" oninput="calcular()"><span class="suffix">h</span></div>
+          <span class="input-note">40 h, salvo que tu convenio marque menos</span></div>
+        <div class="field"><label for="contrato">Contrato</label>
+          <select id="contrato" onchange="calcular()"><option value="indefinido">Indefinido</option><option value="temporal">Temporal</option></select></div>
+        <div class="field"><label for="personas">Personas con ese mismo sueldo</label>
+          <div class="field-wrap"><input type="number" id="personas" value="1" min="1" step="1" oninput="calcular()"><span class="suffix">n.º</span></div></div>
+      </div>
+      <div id="aviso" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="resultado" aria-live="polite">
+    <div class="res-label">Coste extra para la empresa en 2027</div>
+    <div class="res-num" id="res-num">—</div>
+    <div class="res-sub" id="res-sub"></div>
+    <div class="res-grid">
+      <div class="rc"><div class="rc-label">Mínimo legal por paga</div><div class="rc-val" id="rc-min">—</div></div>
+      <div class="rc"><div class="rc-label">Subida por paga</div><div class="rc-val verde" id="rc-sub">—</div></div>
+      <div class="rc"><div class="rc-label">Coste extra al mes</div><div class="rc-val" id="rc-mes">—</div></div>
+    </div>
+    <button class="btn-reset" onclick="resetForm()">↺ Empezar de nuevo</button>
+  </div>
+
+  <div class="section" style="margin-top:1rem">
+    <div class="section-header"><div class="section-icon">📊</div><div><div class="section-title">2026 frente a 2027</div><div class="section-subtitle">Importes anuales por persona</div></div></div>
+    <div class="section-body">
+      <table class="cmp"><thead><tr><th>Concepto</th><th>2026</th><th>2027</th></tr></thead><tbody id="tabla"></tbody></table>
+      <div class="info-box amber">⚠️ <span>El coste de Seguridad Social de 2027 es una <strong>estimación</strong>: la orden de cotización aún no está publicada. Aplicamos los tipos de 2026 con la subida del MEI ya prevista y un 1,5 % de accidentes de trabajo, que cambia según la actividad. No incluye bonificaciones.</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon">📌</div><div><div class="section-title">Antes de cambiar la nómina</div></div></div>
+    <div class="section-body"><ul class="lista">
+      <li><strong>Mira tu convenio.</strong> Si fija un salario mayor que el SMI, manda el convenio.</li>
+      <li><strong>Se compara el año completo.</strong> Si el total ya llega a 18.004 € a jornada completa, el SMI no obliga a subir el sueldo.</li>
+      <li><strong>No todos los pluses cuentan.</strong> Que un complemento se pueda compensar con la subida depende del convenio y del tipo de plus. Pregunta a tu gestoría.</li>
+      <li><strong>Reglas propias.</strong> En contratos temporales de hasta 120 días, el mínimo es de 60,88 € por jornada. En empleo de hogar externo por horas, 10,06 € por hora. Esta calculadora no cubre esos dos casos.</li>
+      <li>¿Quieres ver la nómina completa de 2026? Usa el <a href="/simulador-nomina.html">simulador de nómina</a>.</li>
+    </ul></div>
+  </div>
+  <p class="revisado">Fuente: <a href="https://www.boe.es/boe/dias/2026/11/19/pdfs/BOE-A-2026-24189.pdf" target="_blank" rel="noopener" style="color:inherit">Real Decreto 1013/2026 (BOE de 19 de noviembre)</a>. Revisado el 15 de diciembre de 2026. Cálculo orientativo.</p>
+</div>
+
+<script src="/js/fiscal-2026.js"></script>
+<script>
+const F = NA2026;
+const $ = id => document.getElementById(id);
+const fmt = n => (Math.round(((n || 0) + Number.EPSILON) * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }) + '\u00a0€';
+const num = id => parseFloat($(id).value) || 0;
+
+/* Cálculo por persona. smi: importe anual a jornada completa */
+function calcularSMI(d) {
+  const jornada = Math.min(1, d.completa > 0 ? d.horas / d.completa : 1);
+  const actual = d.bruto * d.pagas;
+  const min26 = F.SMI.anual * jornada, min27 = F.SMI_2027.anual * jornada;
+  const margen = 0.005 * d.pagas;   // tolerancia por redondeo a céntimos de cada paga
+  const cumple = actual + margen >= min27;
+  const nuevo = cumple ? actual : min27;
+  const E = F.RG.empresa;
+  const tipo26 = E.cc + (d.temporal ? E.desempleoTemp : E.desempleoIndef) + E.fogasa + E.fp + E.mei + E.atep;
+  const tipo27 = tipo26 - E.mei + F.MEI_2027.empresa;
+  // La base mínima es el SMI con las pagas extra prorrateadas. Tope: base máxima de 2026 en ambos años
+  const base = (anual, min) => Math.min(F.RG.baseMaxima * 12, Math.max(anual, min));
+  const ss26 = base(actual, min26) * tipo26, ss27 = base(nuevo, min27) * tipo27;
+  return { jornada, actual, min26, min27, nuevo, cumple, bajo26: actual + margen < min26, ss26, ss27,
+    extra: (nuevo + ss27) - (actual + ss26), minPaga: min27 / d.pagas, subidaPaga: (nuevo - actual) / d.pagas };
+}
+
+function calcular() {
+  const d = { bruto: num('bruto'), pagas: parseInt($('pagas').value, 10), horas: num('horas'), completa: num('completa'), temporal: $('contrato').value === 'temporal' };
+  const personas = Math.max(1, Math.round(num('personas')));
+  const aviso = $('aviso');
+  if (d.bruto <= 0 || d.horas <= 0 || d.completa <= 0 || d.horas > d.completa) {
+    aviso.innerHTML = '<div class="info-box amber">⚠️ <span>' + (d.horas > d.completa ? 'Las horas que trabaja no pueden superar las de la jornada completa.' : 'Rellena el salario y las horas para ver el resultado.') + '</span></div>';
+    ['res-num', 'rc-min', 'rc-sub', 'rc-mes'].forEach(i => $(i).textContent = '—');
+    $('res-sub').textContent = ''; $('tabla').innerHTML = ''; return;
+  }
+  const r = calcularSMI(d);
+  aviso.innerHTML = r.bajo26
+    ? `<div class="info-box red">⚠️ <span><strong>Este sueldo ya está por debajo del SMI de 2026</strong> (${fmt(r.min26 / d.pagas)} por paga para esa jornada). Revísalo con tu gestoría: puede haber atrasos pendientes.</span></div>`
+    : r.cumple
+      ? '<div class="info-box green">✅ <span><strong>Llega al SMI de 2027.</strong> El salario mínimo no te obliga a subirlo. Comprueba lo que diga tu convenio.</span></div>'
+      : `<div class="info-box amber">📈 <span><strong>Hay que subir el sueldo desde el 1 de enero:</strong> de ${fmt(d.bruto)} a ${fmt(r.minPaga)} por paga.</span></div>`;
+  $('res-num').textContent = fmt(r.extra * personas) + '/año';
+  $('res-sub').textContent = `Salario y Seguridad Social de ${personas === 1 ? 'una persona' : personas + ' personas'}` + (r.jornada < 1 ? ` · jornada del ${(r.jornada * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 })} %` : '');
+  $('rc-min').textContent = fmt(r.minPaga);
+  $('rc-sub').textContent = fmt(r.subidaPaga);
+  $('rc-mes').textContent = fmt(r.extra * personas / 12);
+  const fila = (t, a, b, c) => `<tr${c ? ' class="tot"' : ''}><td>${t}</td><td>${fmt(a)}</td><td>${fmt(b)}</td></tr>`;
+  $('tabla').innerHTML = fila('Salario mínimo para esa jornada', r.min26, r.min27) + fila('Salario bruto', r.actual, r.nuevo)
+    + fila('Seguridad Social de la empresa', r.ss26, r.ss27) + fila('Coste total', r.actual + r.ss26, r.nuevo + r.ss27, true);
+}
+function resetForm() {
+  Object.entries({ bruto: 1221, pagas: '14', horas: 40, completa: 40, contrato: 'indefinido', personas: 1 }).forEach(([k, v]) => $(k).value = v);
+  calcular();
+}
+calcular();
+</script>
+</body>
+</html>
