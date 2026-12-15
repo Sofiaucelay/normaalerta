@@ -120,6 +120,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
   .cols,.comparativa{grid-template-columns:1fr}
   .int-grid{grid-template-columns:1fr}
 }
+@media(max-width:640px){nav{padding:0 1rem}.nav-badge{display:none}.btn-nav{padding:6px 9px;font-size:12px;white-space:nowrap}.nav-actions{gap:6px}}
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -128,7 +129,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <body>
 
 <nav>
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="/">
     <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#22a07a" stroke-width="3"/><path d="M50 18C38 18 28 28 28 40L28 57 22 63 22 66 78 66 78 63 72 57 72 40C72 28 62 18 50 18Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/><ellipse cx="50" cy="70" rx="8" ry="8" stroke="white" stroke-width="2.5" fill="none"/><circle cx="74" cy="22" r="13" fill="#f59e0b"/><text x="74" y="27" font-family="Arial" font-size="15" font-weight="700" fill="white" text-anchor="middle">!</text></svg>
     NormaAlerta <span class="nav-badge">Calculadora</span>
   </a>
