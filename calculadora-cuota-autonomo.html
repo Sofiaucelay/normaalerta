@@ -186,6 +186,25 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     </div>
   </div>
 
+  <!-- RESULTADO -->
+  <div class="resultado" id="resultado" style="margin-bottom:1rem" aria-live="polite">
+    <div class="resultado-label">Tu cuota mensual estimada</div>
+    <div class="resultado-num" id="resultado-num">—</div>
+    <div class="resultado-sub" id="resultado-sub">Introduce tus ingresos para ver el resultado</div>
+    <div class="resultado-grid">
+      <div class="rc"><div class="rc-label">Rdto. neto anual</div><div class="rc-val" id="rc-rdto">—</div></div>
+      <div class="rc"><div class="rc-label">Rdto. neto mensual</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
+      <div class="rc"><div class="rc-label">Tramo asignado</div><div class="rc-val" id="rc-tramo">—</div></div>
+      <div class="rc"><div class="rc-label">Base cotización/mes</div><div class="rc-val" id="rc-base">—</div></div>
+      <div class="rc"><div class="rc-label" id="l-otro">En 2026</div><div class="rc-val" id="rc-otro">—</div></div>
+      <div class="rc"><div class="rc-label">De 2026 a 2027</div><div class="rc-val" id="rc-dif">—</div></div>
+    </div>
+    <div class="export-row">
+      <button class="btn-export btn-pdf" onclick="exportPDF()">⬇ Descargar PDF</button>
+      <button class="btn-export btn-reset" onclick="resetForm()">↺ Limpiar</button>
+    </div>
+  </div>
+
   <!-- TABLA DE TRAMOS -->
   <div class="section">
     <div class="section-header">
@@ -238,25 +257,6 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       <div class="info-box green" style="margin-top:.875rem">
         ✅ <span>Si al final del año tus ingresos reales son diferentes a los previstos, la TGSS hará una <strong>regularización</strong>. Si pagaste de más, te devuelven. Si pagaste de menos, debes ingresar la diferencia. La regularización se hace cuando Hacienda comunica tus rendimientos reales a la TGSS, normalmente al año siguiente.</span>
       </div>
-    </div>
-  </div>
-
-  <!-- RESULTADO -->
-  <div class="resultado" id="resultado">
-    <div class="resultado-label">Tu cuota mensual estimada</div>
-    <div class="resultado-num" id="resultado-num">—</div>
-    <div class="resultado-sub" id="resultado-sub">Introduce tus ingresos para ver el resultado</div>
-    <div class="resultado-grid">
-      <div class="rc"><div class="rc-label">Rdto. neto anual</div><div class="rc-val" id="rc-rdto">—</div></div>
-      <div class="rc"><div class="rc-label">Rdto. neto mensual</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
-      <div class="rc"><div class="rc-label">Tramo asignado</div><div class="rc-val" id="rc-tramo">—</div></div>
-      <div class="rc"><div class="rc-label">Base cotización/mes</div><div class="rc-val" id="rc-base">—</div></div>
-      <div class="rc"><div class="rc-label" id="l-otro">En 2026</div><div class="rc-val" id="rc-otro">—</div></div>
-      <div class="rc"><div class="rc-label">De 2026 a 2027</div><div class="rc-val" id="rc-dif">—</div></div>
-    </div>
-    <div class="export-row">
-      <button class="btn-export btn-pdf" onclick="exportPDF()">⬇ Descargar PDF</button>
-      <button class="btn-export btn-reset" onclick="resetForm()">↺ Limpiar</button>
     </div>
   </div>
 
