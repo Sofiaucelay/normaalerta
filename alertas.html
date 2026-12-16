@@ -244,6 +244,7 @@
     background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
   }
 
+  .alerta-enlace { color: var(--green, #1a7a4a); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
   .alerta-afecta strong {
     font-weight: 600;
   }
@@ -365,6 +366,17 @@
     return partes.length ? `<div class="alerta-fuente">${partes.join(' · ')}</div>` : '';
   }
 
+  // Escapa el texto de Airtable y convierte en enlace las direcciones de normaalerta.com
+  function textoHTML(t) {
+    const seguro = String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return seguro.replace(/(^|[\s(])((?:https?:\/\/)?(?:www\.)?normaalerta\.com(\/[\w\-.\/?=]*)?)/gi, (m, antes, dir, ruta) => {
+      const fin = (dir.match(/[.,?]+$/) || [''])[0];
+      const limpia = fin ? dir.slice(0, -fin.length) : dir;
+      const camino = (ruta || '/').replace(/[.,?]+$/, '') || '/';
+      return `${antes}<a class="alerta-enlace" href="${camino}">${limpia}</a>${fin}`;
+    });
+  }
+
   function renderAlertas() {
     const contenido = document.getElementById('contenido');
     const contador = document.getElementById('contador');
@@ -387,9 +399,9 @@
           <span class="tag tag-area">${a.area}</span>
           <span class="alerta-fecha">${formatearFecha(a.fecha)}</span>
         </div>
-        <h2 class="alerta-titulo">${a.titulo}</h2>
-        <p class="alerta-desc">${a.descripcion}</p>
-        ${a.queHacer ? `<div class="alerta-afecta"><strong>Qué hacer:</strong> ${a.queHacer}</div>` : ''}
+        <h2 class="alerta-titulo">${textoHTML(a.titulo)}</h2>
+        <p class="alerta-desc">${textoHTML(a.descripcion)}</p>
+        ${a.queHacer ? `<div class="alerta-afecta"><strong>Qué hacer:</strong> ${textoHTML(a.queHacer)}</div>` : ''}
         ${fuenteHTML(a)}
       </article>
     `).join('')}</div>`;
