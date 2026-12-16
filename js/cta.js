@@ -1,3 +1,4 @@
+/* Si la página tiene <div data-na-cta="smi|cuota"></div>, el bloque sale ahí con un texto propio. */
 /* NormaAlerta — bloque "Recibe el resumen semanal" al final de cada herramienta.
    Se añade con <script defer src="/js/cta.js"></script>. No usa cookies ni datos personales. */
 (function () {
@@ -19,6 +20,24 @@
   style.textContent = css;
   document.head.appendChild(style);
 
+  // Invitaciones concretas para las herramientas con una novedad pendiente
+  var AVISOS = {
+    smi: {
+      titulo: '¿Te avisamos cuando salga la cifra definitiva?',
+      texto: 'La orden de cotización de 2027 aún no se ha publicado y puede mover un poco este resultado. ' +
+        'Déjanos tu email y te escribimos cuando salga.'
+    },
+    cuota: {
+      hasta: new Date(2026, 11, 23),
+      titulo: 'El Congreso vota el 22 de diciembre. ¿Te avisamos si cambia tu cuota?',
+      texto: 'Las cuotas de 2027 dependen de esa votación. Déjanos tu email y te contamos el resultado.'
+    }
+  };
+  var hueco = document.querySelector('[data-na-cta]');
+  var clave = hueco && hueco.getAttribute('data-na-cta');
+  var aviso = AVISOS[clave];
+  if (aviso && aviso.hasta && new Date() >= aviso.hasta) aviso = null;
+
   var box = document.createElement('aside');
   box.id = 'na-cta-semanal';
   box.innerHTML =
@@ -27,6 +46,18 @@
     'explicado en claro y con qué conviene hacer.</p>' +
     '<a class="na-btn" href="/lista-espera.html">Apuntarme gratis →</a>' +
     '<span class="na-nota">Gratis · Sin spam · Te das de baja cuando quieras</span>';
+
+  if (aviso) {
+    box.innerHTML = '<h2>' + aviso.titulo + '</h2><p>' + aviso.texto + '</p>' +
+      '<a class="na-btn" href="/lista-espera.html?aviso=' + clave + '">Quiero el aviso gratis →</a>' +
+      '<span class="na-nota">Incluye el resumen semanal · Sin spam · Te das de baja cuando quieras</span>';
+  }
+  if (hueco) {
+    box.style.margin = '0 0 1rem';
+    box.style.maxWidth = 'none';
+    hueco.appendChild(box);
+    return;
+  }
 
   var footer = document.querySelector('footer');
   if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);

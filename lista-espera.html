@@ -193,6 +193,14 @@
     }
 
     @media (max-width: 700px) {
+      /* En el móvil, el formulario va justo después del texto inicial */
+      .left { display: contents; }
+      .badge, h1, .subtitle { order: 1; }
+      .badge { justify-self: start; }
+      .form-wrapper { order: 2; }
+      .features, .launch-info { order: 3; }
+      .badge, h1, .subtitle, .features { margin-top: 0; margin-bottom: 0; }
+
       .page {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -269,5 +277,23 @@
 
   </div>
 
+<script>
+  // Texto propio cuando se llega desde una calculadora (?aviso=smi o ?aviso=cuota)
+  (function () {
+    var AVISOS = {
+      smi: ['Salario mínimo 2027', 'Te avisamos cuando salga <span>la cifra definitiva</span>',
+        'La orden de cotización de 2027 aún no se ha publicado. Cuando salga, te escribimos con lo que cambia en las nóminas. Además, recibirás el resumen semanal para autónomos y pymes.'],
+      cuota: ['Cuota de autónomo 2027', 'Te contamos <span>qué pasa con tu cuota</span>',
+        'El Congreso vota el 22 de diciembre si se mantienen las cuotas de 2027. Te escribimos con el resultado. Además, recibirás el resumen semanal para autónomos y pymes.']
+    };
+    var clave = new URLSearchParams(location.search).get('aviso');
+    var a = Object.prototype.hasOwnProperty.call(AVISOS, clave) ? AVISOS[clave] : null;
+    if (!a || (clave === 'cuota' && new Date() >= new Date(2026, 11, 23))) return;
+    document.querySelector('.badge').textContent = a[0];
+    document.querySelector('h1').innerHTML = a[1];
+    document.querySelector('.subtitle').textContent = a[2];
+    document.querySelector('.form-header p').textContent = 'El aviso y un resumen a la semana. Te das de baja cuando quieras.';
+  })();
+</script>
 </body>
 </html>
