@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Cuota Autónomo 2026 — 15 Tramos | NormaAlerta</title>
-  <meta name="description" content="Calcula tu cuota de autónomo 2026 según los 15 tramos RETA. Cuánto pagas al mes según tus ingresos. Tarifa plana 80€ incluida. Resultado inmediato. Gratis.">
-  <meta name="keywords" content="cuánto pago de autónomo 2026, calculadora cuota autónomo, cuota autónomo tramos RETA 2026, cuánto cuesta ser autónomo España, tarifa plana autónomo 2026, cuota mínima autónomo">
+  <title>Calculadora Cuota de Autónomo 2027 y 2026 | NormaAlerta</title>
+  <meta name="description" content="Calcula tu cuota de autónomo de 2027 y compárala con la de 2026. Los 15 tramos, societarios y tarifa plana, con los datos del BOE de 16 de diciembre. Gratis.">
+  <meta name="keywords" content="cuota autónomo 2027, tramos autónomos 2027, cuánto pago de autónomo 2026, calculadora cuota autónomo, cuota autónomo tramos RETA 2026, cuánto cuesta ser autónomo España, tarifa plana autónomo 2026, cuota mínima autónomo">
   <meta name="author" content="NormaAlerta">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://normaalerta.com/calculadora-cuota-autonomo.html">
   <!-- Open Graph -->
-  <meta property="og:title" content="Calculadora Cuota Autónomo 2026 — 15 Tramos | NormaAlerta">
-  <meta property="og:description" content="Calcula tu cuota de autónomo 2026 según los 15 tramos RETA. Cuánto pagas al mes según tus ingresos. Tarifa plana 80€ incluida. Resultado inmediato. Gratis.">
+  <meta property="og:title" content="Calculadora Cuota de Autónomo 2027 y 2026 | NormaAlerta">
+  <meta property="og:description" content="Calcula tu cuota de autónomo de 2027 y compárala con la de 2026. Los 15 tramos, societarios y tarifa plana, con los datos del BOE de 16 de diciembre. Gratis.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://normaalerta.com/calculadora-cuota-autonomo.html">
   <meta property="og:site_name" content="NormaAlerta">
   <meta property="og:locale" content="es_ES">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Calculadora Cuota Autónomo 2026 — 15 Tramos | NormaAlerta">
-  <meta name="twitter:description" content="Calcula tu cuota de autónomo 2026 según los 15 tramos RETA. Cuánto pagas al mes según tus ingresos. Tarifa plana 80€ incluida. Resultado inmediato. Gratis.">
+  <meta name="twitter:title" content="Calculadora Cuota de Autónomo 2027 y 2026 | NormaAlerta">
+  <meta name="twitter:description" content="Calcula tu cuota de autónomo de 2027 y compárala con la de 2026. Los 15 tramos, societarios y tarifa plana, con los datos del BOE de 16 de diciembre. Gratis.">
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
 <style>
@@ -129,9 +129,9 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <div class="page">
 
   <div class="page-header">
-    <div class="modelo-badge">RETA 2026</div>
-    <h1 class="page-title">Calculadora de cuota<br>de <em>autónomo</em> 2026</h1>
-    <p class="page-subtitle">Sistema de cotización por ingresos reales. Introduce tus ingresos netos previstos y calcula cuánto pagas de cuota mensual, tu tramo y cuándo puedes cambiar la base.</p>
+    <div class="modelo-badge">RETA 2027 · 2026</div>
+    <h1 class="page-title">Calculadora de cuota<br>de <em>autónomo</em> 2027</h1>
+    <p class="page-subtitle">Sistema de cotización por ingresos reales. Introduce tus ingresos netos previstos y calcula tu cuota mensual, cuánto cambia respecto a 2026 y cuándo puedes cambiar la base.</p>
   </div>
 
   <!-- DATOS -->
@@ -139,16 +139,23 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     <div class="section-header">
       <div class="section-icon">💰</div>
       <div>
-        <div class="section-title">Tus ingresos previstos este año</div>
+        <div class="section-title">Tus ingresos previstos</div>
         <div class="section-subtitle">Rendimiento neto anual — ingresos menos gastos deducibles</div>
       </div>
     </div>
     <div class="section-body">
       <div class="input-grid">
         <div class="field">
+          <label for="anio">Año de la cuota</label>
+          <select id="anio" onchange="calcular()">
+            <option value="2027">2027</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+        <div class="field">
           <label>Ingresos brutos anuales previstos (sin IVA)</label>
           <input type="number" id="ingresos" value="30000" min="0" step="100" oninput="calcular()">
-          <span class="input-note">Total de facturas que prevés emitir este año</span>
+          <span class="input-note">Total de facturas que prevés emitir en el año</span>
         </div>
         <div class="field">
           <label>Gastos deducibles anuales previstos</label>
@@ -163,7 +170,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
           </select>
         </div>
         <div class="field">
-          <label>¿Tienes derecho a tarifa plana de 80€?</label>
+          <label>¿Tienes derecho a tarifa plana?</label>
           <select id="tarifa_plana" onchange="calcular()">
             <option value="no">No</option>
             <option value="si">Sí — primer alta o reingreso tras 2 años</option>
@@ -173,6 +180,28 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       <div class="info-box">
         ℹ️ <span>La Seguridad Social asigna el tramo con tu <strong>rendimiento neto</strong> (ingresos − gastos, sin restar la cuota de autónomo) menos una deducción por gastos genéricos del <strong>7 %</strong> (3 % si eres societario). La calculadora la aplica automáticamente.</span>
       </div>
+      <div class="info-box" id="aviso-2027">
+        ⚠️ <span>Las cuotas de 2027 están en el <strong>Real Decreto-ley 46/2026</strong> (BOE de 16 de diciembre). Está en vigor, pero el Congreso tiene que convalidarlo: la votación está prevista para el <strong>22 de diciembre</strong>.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="resultado" id="resultado" style="margin-bottom:1rem" aria-live="polite">
+    <div class="resultado-label">Tu cuota mensual estimada</div>
+    <div class="resultado-num" id="resultado-num">—</div>
+    <div class="resultado-sub" id="resultado-sub">Introduce tus ingresos para ver el resultado</div>
+    <div class="resultado-grid">
+      <div class="rc"><div class="rc-label">Rdto. neto anual</div><div class="rc-val" id="rc-rdto">—</div></div>
+      <div class="rc"><div class="rc-label">Rdto. neto mensual</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
+      <div class="rc"><div class="rc-label">Tramo asignado</div><div class="rc-val" id="rc-tramo">—</div></div>
+      <div class="rc"><div class="rc-label">Base cotización/mes</div><div class="rc-val" id="rc-base">—</div></div>
+      <div class="rc"><div class="rc-label" id="l-otro">En 2026</div><div class="rc-val" id="rc-otro">—</div></div>
+      <div class="rc"><div class="rc-label">De 2026 a 2027</div><div class="rc-val" id="rc-dif">—</div></div>
+    </div>
+    <div class="export-row">
+      <button class="btn-export btn-pdf" onclick="exportPDF()">⬇ Descargar PDF</button>
+      <button class="btn-export btn-reset" onclick="resetForm()">↺ Limpiar</button>
     </div>
   </div>
 
@@ -181,8 +210,8 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     <div class="section-header">
       <div class="section-icon">📊</div>
       <div>
-        <div class="section-title">Tabla de tramos 2026 — tu tramo resaltado</div>
-        <div class="section-subtitle">Orden PJC/297/2026 · cotización por ingresos reales · RETA</div>
+        <div class="section-title">Tabla de tramos <span id="t-anio">2027</span> — tu tramo resaltado</div>
+        <div class="section-subtitle"><span id="t-norma"></span> · cotización por ingresos reales · RETA</div>
       </div>
     </div>
     <div class="section-body">
@@ -201,7 +230,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         <tbody id="tbody-tramos"></tbody>
       </table>
       <div style="font-size:11px;color:var(--ink3);margin-top:.5rem;font-style:italic">
-        Tipo de cotización aplicado: 31,50% (CC 28,30% + prof 1,30% + cese 0,90% + FP 0,10% + MEI 0,90%). Fuente: Orden PJC/297/2026 (BOE 31-mar-2026) · TGSS. Rendimiento computable = rendimiento neto − 7 % (3 % societarios).
+        Tipo de cotización aplicado: <span id="t-tipo"></span>. Fuente: <span id="t-fuente"></span> · TGSS. Rendimiento computable = rendimiento neto − 7 % (3 % societarios).
       </div>
     </div>
   </div>
@@ -231,23 +260,6 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     </div>
   </div>
 
-  <!-- RESULTADO -->
-  <div class="resultado" id="resultado">
-    <div class="resultado-label">Tu cuota mensual estimada</div>
-    <div class="resultado-num" id="resultado-num">—</div>
-    <div class="resultado-sub" id="resultado-sub">Introduce tus ingresos para ver el resultado</div>
-    <div class="resultado-grid">
-      <div class="rc"><div class="rc-label">Rdto. neto anual</div><div class="rc-val" id="rc-rdto">—</div></div>
-      <div class="rc"><div class="rc-label">Rdto. neto mensual</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
-      <div class="rc"><div class="rc-label">Tramo asignado</div><div class="rc-val" id="rc-tramo">—</div></div>
-      <div class="rc"><div class="rc-label">Base cotización/mes</div><div class="rc-val" id="rc-base">—</div></div>
-    </div>
-    <div class="export-row">
-      <button class="btn-export btn-pdf" onclick="exportPDF()">⬇ Descargar PDF</button>
-      <button class="btn-export btn-reset" onclick="resetForm()">↺ Limpiar</button>
-    </div>
-  </div>
-
   <!-- CONSEJOS -->
   <div class="consejos">
     <div class="consejo">
@@ -274,8 +286,8 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     <div class="consejo">
       <div class="consejo-icon">🎯</div>
       <div>
-        <div class="consejo-title">Tarifa plana de 80€ — condiciones 2026</div>
-        <div class="consejo-desc">Si es tu primera alta como autónomo o llevas más de 2 años sin cotizar al RETA, tienes derecho a pagar 80€/mes durante los primeros 12 meses (prorrogables a 24 si los ingresos son inferiores al SMI). Solicítala en el momento del alta.</div>
+        <div class="consejo-title">Tarifa plana — 80 € más el MEI</div>
+        <div class="consejo-desc">Si es tu primera alta como autónomo o llevas más de 2 años sin cotizar al RETA, puedes pagar 80 €/mes más el MEI durante los primeros 12 meses: 88,64 € en 2026 y unos 89,60 € en 2027 (prorrogables a 24 si los ingresos son inferiores al SMI). Solicítala en el momento del alta.</div>
       </div>
     </div>
   </div>
@@ -284,10 +296,16 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 
 <script src="/js/fiscal-2026.js"></script>
 <script>
-// TRAMOS RETA 2026 — Orden PJC/297/2026 (BOE 31-mar-2026). Datos en /js/fiscal-2026.js
+// Tramos RETA 2026 (Orden PJC/297/2026) y 2027 (RDL 46/2026). Datos en /js/fiscal-2026.js
 const F = window.NA2026;
-const TRAMOS = F.RETA.tramos;
-const TIPO = F.RETA.tipo; // 31,5 %
+const ANIOS = {
+  2026: { p: F.RETA, norma: 'Orden PJC/297/2026', fuente: 'Orden PJC/297/2026 (BOE 31-mar-2026)' },
+  2027: { p: F.RETA_2027, norma: 'Real Decreto-ley 46/2026', fuente: 'Real Decreto-ley 46/2026 (BOE 16-dic-2026), pendiente de convalidar' },
+};
+function anio(){ return document.getElementById('anio').value; }
+function P(a){ return ANIOS[a || anio()].p; }
+function cuotaDe(base, a){ return F.round2(base * P(a).tipo); }
+function pctTipo(x){ return (x*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:2}) + ' %'; }
 
 function fmt(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'€';}
 function fmtN(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -302,23 +320,24 @@ function esSocietario(){ return document.getElementById('nuevo').value === 'soci
 
 // Devuelve el detalle del cálculo con la fórmula de la TGSS:
 // (rendimiento neto + cuotas pagadas) − 7 % de gastos genéricos (3 % societarios) → / 12 → tramo
-function calcularDatos(){
+function calcularDatos(a){
   const ingresos = v('ingresos');
   const gastos = v('gastos');
   const societario = esSocietario();
   const rdtoAnual = Math.max(0, ingresos - gastos);
   const computableAnual = F.rendimientoComputableReta(rdtoAnual, 0, societario);
   const rdtoMensual = computableAnual / 12;
-  const tramo = F.tramoReta(rdtoMensual);
+  const num = F.tramoReta(rdtoMensual).num;
+  const tramo = P(a).tramos.find(t => t.num === num);
   let base = tramo.baseMin;
-  if(societario) base = Math.max(base, F.RETA.baseMinSocietario);
+  if(societario) base = Math.max(base, P(a).baseMinSocietario);
   return { ingresos, gastos, societario, rdtoAnual, computableAnual, rdtoMensual, tramo, base };
 }
 
 function renderTabla(tramoActivo){
   const tbody = document.getElementById('tbody-tramos');
   tbody.innerHTML = '';
-  TRAMOS.forEach(t => {
+  P().tramos.forEach(t => {
     const esActivo = tramoActivo && t.num === tramoActivo.num;
     const tr = document.createElement('tr');
     if(esActivo) tr.className = 'activo';
@@ -327,8 +346,8 @@ function renderTabla(tramoActivo){
       <td>${rangoTramo(t)}/mes</td>
       <td>${fmtN(t.baseMin)} €</td>
       <td>${fmtN(t.baseMax)} €</td>
-      <td style="color:var(--green-dark);font-weight:500">${fmtN(F.cuotaReta(t.baseMin))} €</td>
-      <td>${fmtN(F.cuotaReta(t.baseMax))} €</td>
+      <td style="color:var(--green-dark);font-weight:500">${fmtN(cuotaDe(t.baseMin))} €</td>
+      <td>${fmtN(cuotaDe(t.baseMax))} €</td>
       <td>${esActivo ? '<span class="tramo-badge tb-activo">← Tu tramo</span>' : '<span class="tramo-badge tb-normal">—</span>'}</td>
     `;
     tbody.appendChild(tr);
@@ -342,13 +361,27 @@ function calcular(){
 
   let cuotaMensual, subLabel;
   if(esTarifaPlana){
-    cuotaMensual = F.RETA.tarifaPlana;
-    subLabel = 'Tarifa plana: 80 €/mes durante 12 meses (prorrogable otros 12 si tu rendimiento anual no supera el SMI)';
+    cuotaMensual = P().tarifaPlana;
+    subLabel = 'Tarifa plana: 80 € más el MEI durante 12 meses' + (anio() === '2027' ? ', importe aproximado' : '') + ' (prorrogable otros 12 si tu rendimiento anual no supera el SMI)';
   } else {
-    cuotaMensual = F.cuotaReta(d.base);
-    subLabel = `${etiquetaTramo(d.tramo)} · Base ${fmtN(d.base)} € × 31,5 % (MEI incluido)` + (d.societario ? ' · base mínima de societario' : '');
+    cuotaMensual = cuotaDe(d.base);
+    subLabel = `${etiquetaTramo(d.tramo)} · Base ${fmtN(d.base)} € × ${pctTipo(P().tipo)} (MEI incluido)` + (d.societario ? ' · base mínima de societario' : '');
   }
   ultimaCuota = cuotaMensual;
+
+  // Comparación entre los dos años con los mismos ingresos
+  const cuotaEn = a => esTarifaPlana ? P(a).tarifaPlana : cuotaDe(calcularDatos(a).base, a);
+  const otro = anio() === '2027' ? '2026' : '2027';
+  const dif = F.round2(cuotaEn('2027') - cuotaEn('2026'));
+  document.getElementById('l-otro').textContent = 'En ' + otro;
+  document.getElementById('rc-otro').textContent = fmtN(cuotaEn(otro)) + ' €';
+  document.getElementById('rc-dif').textContent = (dif > 0 ? '+' : '') + fmtN(dif) + ' €/mes';
+  document.getElementById('aviso-2027').style.display = anio() === '2027' ? '' : 'none';
+  const g = P().desglose;
+  document.getElementById('t-anio').textContent = anio();
+  document.getElementById('t-norma').textContent = ANIOS[anio()].norma;
+  document.getElementById('t-fuente').textContent = ANIOS[anio()].fuente;
+  document.getElementById('t-tipo').textContent = `${pctTipo(P().tipo)} (CC ${pctTipo(g.cc)} + prof. ${pctTipo(g.cp)} + cese ${pctTipo(g.cese)} + FP ${pctTipo(g.fp)} + MEI ${pctTipo(g.mei)})`;
 
   document.getElementById('resultado-num').textContent = fmtN(cuotaMensual) + ' €/mes';
   document.getElementById('resultado-sub').textContent = subLabel;
@@ -361,6 +394,7 @@ function calcular(){
 }
 
 function resetForm(){
+  document.getElementById('anio').value = '2027';
   document.getElementById('ingresos').value = 30000;
   document.getElementById('gastos').value = 8000;
   document.getElementById('nuevo').value = 'fisica';
@@ -387,7 +421,7 @@ function exportPDF(){
   .res{background:#1c1b18;color:white;padding:18px;border-radius:10px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}
   .res .n{font-size:28px;font-weight:600;font-family:monospace;color:#4ade80}.ftr{margin-top:18px;font-size:10px;color:#8c8b84;text-align:center;border-top:1px solid #edeae0;padding-top:10px}
   @media print{body{padding:20px}}</style></head><body>
-  <div class="hdr"><div><h1>NormaAlerta — Calculadora cuota autónomo 2026</h1><p style="font-size:11px;color:#8c8b84">Sistema de cotización por ingresos reales · RETA</p></div>
+  <div class="hdr"><div><h1>NormaAlerta — Calculadora cuota autónomo ${anio()}</h1><p style="font-size:11px;color:#8c8b84">Sistema de cotización por ingresos reales · RETA</p></div>
   <div style="text-align:right;font-size:11px;color:#8c8b84">normaalerta.com</div></div>
   <div class="grid">
     <div><label>Ingresos brutos anuales</label><span>${fmtN(ingresos)} €</span></div>
@@ -397,11 +431,11 @@ function exportPDF(){
     <div><label>Tramo asignado</label><span>${esTarifaPlana ? 'Tarifa plana' : etiquetaTramo(tramo)}</span></div>
     <div><label>Base de cotización mínima</label><span>${esTarifaPlana ? '—' : fmtN(d.base) + ' €/mes'}</span></div>
   </div>
-  <h2>Tabla de tramos RETA 2026</h2>
+  <h2>Tabla de tramos RETA ${anio()}</h2>
   <table><tr><th>Tramo</th><th>Rdto. neto mensual</th><th class="c">Base mín. (€)</th><th class="c">Base máx. (€)</th><th class="c">Cuota mín. (€)</th><th class="c">Cuota máx. (€)</th></tr>
-  ${TRAMOS.map(t => {
+  ${P().tramos.map(t => {
     const activo = t.num === tramo.num && !esTarifaPlana;
-    return `<tr ${activo?'class="activo"':''}><td>${etiquetaTramo(t)}</td><td>${rangoTramo(t)}/mes</td><td class="c">${fmtN(t.baseMin)}</td><td class="c">${fmtN(t.baseMax)}</td><td class="c">${fmtN(F.cuotaReta(t.baseMin))}</td><td class="c">${fmtN(F.cuotaReta(t.baseMax))}</td></tr>`;
+    return `<tr ${activo?'class="activo"':''}><td>${etiquetaTramo(t)}</td><td>${rangoTramo(t)}/mes</td><td class="c">${fmtN(t.baseMin)}</td><td class="c">${fmtN(t.baseMax)}</td><td class="c">${fmtN(cuotaDe(t.baseMin))}</td><td class="c">${fmtN(cuotaDe(t.baseMax))}</td></tr>`;
   }).join('')}</table>
   <div class="res">
     <div><div style="font-size:10px;opacity:.5;text-transform:uppercase;margin-bottom:4px">Cuota mensual estimada</div>
@@ -412,7 +446,7 @@ function exportPDF(){
       <div style="font-family:monospace;font-size:16px;color:#4ade80">${fmtN(ultimaCuota*12)} €/año</div>
     </div>
   </div>
-  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo basado en la tabla de tramos RETA 2026. Fuente: Orden PJC/297/2026 (BOE 31-mar-2026) · TGSS. Rendimiento computable = rendimiento neto − 7 % (3 % societarios). Consulta siempre con tu gestor.</div>
+  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo basado en la tabla de tramos RETA ${anio()}. Fuente: ${ANIOS[anio()].fuente} · TGSS. Rendimiento computable = rendimiento neto − 7 % (3 % societarios). Consulta siempre con tu gestor.</div>
   <script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }

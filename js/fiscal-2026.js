@@ -3,7 +3,7 @@
    Archivo único con todas las cifras normativas que usan las herramientas.
    Para actualizar a un nuevo ejercicio, se cambia SOLO este archivo.
 
-   Fuentes (revisado 15-dic-2026):
+   Fuentes (revisado 16-dic-2026):
    - Orden PJC/297/2026, de 30 de marzo (BOE 31-03-2026): bases y tipos de
      cotización 2026 (RETA y Régimen General).
    - Ley 35/2006 IRPF y RD 439/2007 RIRPF (escala, mínimos, art. 20, art. 85).
@@ -12,6 +12,8 @@
    - RDL 43/2026, de 24 de noviembre (BOE 25-11-2026): difícil justificación 2026 al 10 %, máx. 3.000 €.
      EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026). Si se deroga: GDJ_POR_EJERCICIO[2026]
      vuelve a { pct: 0.05, limiteAnual: 2000 }.
+   - RDL 46/2026 (BOE 16-12-2026): tablas RETA prorrogadas a 2027, MEI 1 %, base máxima 5.340,90 €.
+     EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026).
    - Ley 27/2014 LIS art. 29 y DT 44ª (redacción Ley 7/2024): tipos IS.
    - Ley 58/2003 LGT art. 26 y 27 (redacción Ley 11/2021): recargos e intereses.
    - Presupuestos 2023 prorrogados: interés de demora 4,0625 %.
@@ -46,10 +48,20 @@
     desglose: { cc: 0.283, cp: 0.013, cese: 0.009, fp: 0.001, mei: 0.009 },
     deduccionGastosGenericos: 0.07,      // persona física
     deduccionGastosGenericosSoc: 0.03,   // societarios / art. 305.2 b) y e) LGSS
-    tarifaPlana: 80,                     // €/mes 12 meses (art. 38 ter LETA)
+    tarifaPlana: 88.64,                  // 80 € + MEI, importe que publica la TGSS para 2026 (art. 38 ter LETA)
     baseMinSocietario: 1424.40,          // mínima en la regularización 2026
     baseMaxima: 5101.20,
   };
+
+  // 2027: mismas tablas, MEI al 1 % y nueva base máxima en los tramos 11 y 12 (RDL 46/2026)
+  const RETA_2027 = Object.assign({}, RETA, {
+    tramos: TRAMOS_RETA.map(t => t.num === '11' || t.num === '12' ? Object.assign({}, t, { baseMax: 5340.90 }) : t),
+    tipo: 0.316,
+    desglose: { cc: 0.283, cp: 0.013, cese: 0.009, fp: 0.001, mei: 0.01 },
+    tarifaPlana: 89.60,                  // 80 € + MEI al 1 %: estimación hasta que la TGSS publique el importe
+    baseMinSocietario: 1500.33,
+    baseMaxima: 5340.90,
+  });
 
   // Rendimiento computable anual = rendimiento neto + cuotas pagadas, menos 7 % (3 % societarios)
   function rendimientoComputableReta(rdtoNetoAnual, cuotasPagadasAnual, societario) {
@@ -304,8 +316,8 @@
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
   const API = {
-    ejercicio: 2026, revisado: '2026-12-15',
-    RETA, rendimientoComputableReta, tramoReta, cuotaReta,
+    ejercicio: 2026, revisado: '2026-12-16',
+    RETA, RETA_2027, rendimientoComputableReta, tramoReta, cuotaReta,
     RG, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
     cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027,
