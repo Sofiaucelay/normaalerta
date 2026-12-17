@@ -184,6 +184,8 @@
       opacity: 0.8;
     }
 
+    #na-form-pagina { padding: 24px 20px 20px; }
+
     .airtable-embed {
       display: block;
       width: 100%;
@@ -268,12 +270,7 @@
         <h2>Apúntate gratis</h2>
         <p>Un email a la semana. Te das de baja cuando quieras.</p>
       </div>
-      <iframe
-        class="airtable-embed"
-        src="https://airtable.com/embed/appWDkiTsdmgPbDAJ/pagDHav11QGwr82jT/form"
-        frameborder="0"
-        onmousewheel="">
-      </iframe>
+      <div id="na-form-pagina" data-na-form data-origen=""></div>
     </div>
 
   </div>
@@ -289,6 +286,7 @@
     };
     var clave = new URLSearchParams(location.search).get('aviso');
     var a = Object.prototype.hasOwnProperty.call(AVISOS, clave) ? AVISOS[clave] : null;
+    if (a) document.getElementById('na-form-pagina').setAttribute('data-origen', clave);
     if (!a || (clave === 'cuota' && new Date() >= new Date(2026, 11, 23))) return;
     document.querySelector('.badge').textContent = a[0];
     document.querySelector('h1').innerHTML = a[1];
@@ -296,5 +294,6 @@
     document.querySelector('.form-header p').textContent = 'El aviso y un resumen a la semana. Te das de baja cuando quieras.';
   })();
 </script>
+<script defer src="/js/suscribir.js"></script>
 </body>
 </html>
