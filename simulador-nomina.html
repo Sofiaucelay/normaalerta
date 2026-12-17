@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Nómina 2026 — Cuánto Cuesta un Empleado | NormaAlerta</title>
-  <meta name="description" content="Calcula el coste real de un empleado en España 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
-  <meta name="keywords" content="cuánto cuesta contratar un empleado España, calculadora nómina 2026, coste real trabajador empresa, diferencia sueldo bruto neto empleado, cuánto paga la empresa por un trabajador">
+  <title>Calculadora Nómina 2027 y 2026 — Cuánto Cuesta un Empleado | NormaAlerta</title>
+  <meta name="description" content="Calcula el coste real de un empleado en España en 2027 y 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
+  <meta name="keywords" content="cuánto cuesta contratar un empleado España, calculadora nómina 2027, calculadora nómina 2026, coste real trabajador empresa, diferencia sueldo bruto neto empleado, cuánto paga la empresa por un trabajador">
   <meta name="author" content="NormaAlerta">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://normaalerta.com/simulador-nomina.html">
   <!-- Open Graph -->
-  <meta property="og:title" content="Calculadora Nómina 2026 — Cuánto Cuesta un Empleado | NormaAlerta">
-  <meta property="og:description" content="Calcula el coste real de un empleado en España 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
+  <meta property="og:title" content="Calculadora Nómina 2027 y 2026 — Cuánto Cuesta un Empleado | NormaAlerta">
+  <meta property="og:description" content="Calcula el coste real de un empleado en España en 2027 y 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://normaalerta.com/simulador-nomina.html">
   <meta property="og:site_name" content="NormaAlerta">
   <meta property="og:locale" content="es_ES">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Calculadora Nómina 2026 — Cuánto Cuesta un Empleado | NormaAlerta">
-  <meta name="twitter:description" content="Calcula el coste real de un empleado en España 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
+  <meta name="twitter:title" content="Calculadora Nómina 2027 y 2026 — Cuánto Cuesta un Empleado | NormaAlerta">
+  <meta name="twitter:description" content="Calcula el coste real de un empleado en España en 2027 y 2026. Neto del trabajador, IRPF, SS y coste total empresa. Cuánto cuesta realmente contratar a alguien.">
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
 <style>
@@ -133,9 +133,9 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <div class="page">
 
   <div class="page-header">
-    <div class="modelo-badge">NÓMINA 2026</div>
-    <h1 class="page-title">Simulador de <em>nómina</em><br>y costes laborales 2026</h1>
-    <p class="page-subtitle">Calcula el coste real de un empleado para tu empresa, lo que cobra en neto y todas las cotizaciones. Basado en tablas de cotización 2026.</p>
+    <div class="modelo-badge">NÓMINA 2027 · 2026</div>
+    <h1 class="page-title">Simulador de <em>nómina</em><br>y costes laborales 2027</h1>
+    <p class="page-subtitle">Calcula el coste real de un empleado para tu empresa, lo que cobra en neto y todas las cotizaciones. Con los datos de cotización de 2026 y los ya publicados para 2027.</p>
   </div>
 
   <!-- DATOS EMPLEADO -->
@@ -150,9 +150,16 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     <div class="section-body">
       <div class="input-grid">
         <div class="field">
+          <label for="anio">Año de la nómina</label>
+          <select id="anio" onchange="calcular()">
+            <option value="2027">2027 (provisional)</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+        <div class="field">
           <label>Salario bruto mensual (€)</label>
           <input type="number" id="salario_bruto" value="1800" min="0" step="10" oninput="calcular()">
-          <span class="input-note">SMI 2026: 1.221€/mes (14 pagas). Desde el 1 de enero de 2027: 1.286€</span>
+          <span class="input-note" id="nota-smi">SMI 2026: 1.221€/mes (14 pagas). Desde el 1 de enero de 2027: 1.286€</span>
         </div>
         <div class="field">
           <label>Número de pagas al año</label>
@@ -236,7 +243,10 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         </div>
       </div>
       <div class="info-box green">
-        ✅ <span>El cálculo usa las <strong>tablas de cotización 2026</strong> y los tipos de retención de IRPF aprobados. Los tipos de IRPF son estimados según la situación familiar — para un cálculo exacto consulta con tu gestoría.</span>
+        ✅ <span>El cálculo usa las <strong id="txt-tablas">tablas de cotización 2026</strong> y los tipos de retención de IRPF aprobados. Los tipos de IRPF son estimados según la situación familiar — para un cálculo exacto consulta con tu gestoría.</span>
+      </div>
+      <div class="info-box" id="aviso-2027" style="display:none">
+        ⚠️ <span><strong>2027 es provisional.</strong> Ya están el SMI de 2027 (1.286 €), el MEI al 1 % y la base máxima de 5.340,90 € (Real Decreto-ley 46/2026). Falta la <strong>orden de cotización de 2027</strong>, que fija las bases mínimas de cada grupo y los tipos. Hasta entonces usamos los tipos de 2026 y, para los grupos 1 y 2, sus bases mínimas de 2026. Lo actualizaremos cuando se publique en el BOE.</span>
       </div>
       <div class="info-box" id="aviso-base-min" style="display:none"></div>
     </div>
@@ -295,7 +305,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       <div class="desglose-row"><span class="dr-label">+ SS empresa — Desempleo</span><span class="dr-pct" id="d-ss-desempleo-pct">5,50%</span><span class="dr-val" id="d-ss-desempleo">—</span></div>
       <div class="desglose-row"><span class="dr-label">+ SS empresa — FOGASA (0,20%)</span><span class="dr-pct">0,20%</span><span class="dr-val" id="d-ss-fogasa">—</span></div>
       <div class="desglose-row"><span class="dr-label">+ SS empresa — Formación profesional (0,60%)</span><span class="dr-pct">0,60%</span><span class="dr-val" id="d-ss-fp">—</span></div>
-      <div class="desglose-row"><span class="dr-label">+ SS empresa — MEI (0,75%)</span><span class="dr-pct">0,75%</span><span class="dr-val" id="d-ss-mei">—</span></div>
+      <div class="desglose-row"><span class="dr-label">+ SS empresa — MEI</span><span class="dr-pct" id="d-ss-mei-pct">0,75%</span><span class="dr-val" id="d-ss-mei">—</span></div>
           <div class="desglose-row"><span class="dr-label">+ SS empresa — Accidentes de trabajo (tarifa media aprox.) y solidaridad</span><span class="dr-pct">~1,50%</span><span class="dr-val" id="d-ss-atep">—</span></div>
       <div class="desglose-row total-row"><span class="dr-label">= COSTE TOTAL EMPRESA/MES</span><span class="dr-val" id="d-total-emp">—</span></div>
     </div>
@@ -304,7 +314,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       <div class="desglose-row"><span class="dr-label">− SS trabajador — Contingencias comunes (4,70%)</span><span class="dr-pct">4,70%</span><span class="dr-val" id="d2-ss-cc">—</span></div>
       <div class="desglose-row"><span class="dr-label">− SS trabajador — Desempleo</span><span class="dr-pct" id="d2-ss-desempleo-pct">1,55%</span><span class="dr-val" id="d2-ss-desempleo">—</span></div>
       <div class="desglose-row"><span class="dr-label">− SS trabajador — Formación profesional (0,10%)</span><span class="dr-pct">0,10%</span><span class="dr-val" id="d2-ss-fp">—</span></div>
-          <div class="desglose-row"><span class="dr-label">− SS trabajador — MEI (0,15%) y solidaridad</span><span class="dr-pct">0,15%</span><span class="dr-val" id="d2-ss-mei">—</span></div>
+          <div class="desglose-row"><span class="dr-label">− SS trabajador — MEI y solidaridad</span><span class="dr-pct" id="d2-ss-mei-pct">0,15%</span><span class="dr-val" id="d2-ss-mei">—</span></div>
       <div class="desglose-row subtotal"><span class="dr-label">Base IRPF (bruto − SS trabajador)</span><span class="dr-val" id="d2-base-irpf">—</span></div>
       <div class="desglose-row"><span class="dr-label">− Retención IRPF estimada</span><span class="dr-pct" id="d2-irpf-pct">—</span><span class="dr-val" id="d2-irpf">—</span></div>
       <div class="desglose-row total-row"><span class="dr-label">= SALARIO NETO</span><span class="dr-val" id="d2-neto">—</span></div>
@@ -338,7 +348,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       </div>
     </div>
     <div style="padding:.875rem 1.25rem;font-size:11px;color:var(--ink3);border-top:1px solid var(--border)">
-      Fuente: Tablas cotización SS 2026 · Orden PCM/51/2026 · IRPF estimado según Reglamento IRPF art. 80 y ss. Tipos orientativos — para un cálculo exacto consulta con tu gestoría.
+      Fuente: <span id="txt-fuente">Orden PJC/297/2026 (cotización 2026)</span> · IRPF estimado según Reglamento IRPF art. 80 y ss. Tipos orientativos — para un cálculo exacto consulta con tu gestoría.
     </div>
   </div>
 
@@ -348,6 +358,10 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <script>
 // Bases, tipos y retención IRPF 2026: /js/fiscal-2026.js (Orden PJC/297/2026 · RIRPF)
 const F = window.NA2026;
+
+// Año por defecto: 2027 a partir del 1 de enero de 2027
+document.getElementById('anio').value = new Date() >= new Date(2027, 0, 1) ? '2027' : '2026';
+function anio(){ return document.getElementById('anio').value; }
 
 function fmt(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
 function fmtN(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -382,15 +396,23 @@ function calcular(){
 
   if(bruto_mes <= 0) return;
 
+  const es27 = anio() === '2027';
+  const RG = es27 ? F.RG_2027 : F.RG;
+  const smi = es27 ? F.SMI_2027 : F.SMI;
+  document.getElementById('aviso-2027').style.display = es27 ? 'flex' : 'none';
+  setT('txt-tablas', es27 ? 'datos de cotización de 2027 ya publicados (provisional)' : 'tablas de cotización 2026');
+  setT('txt-fuente', es27 ? 'RDL 46/2026 y SMI 2027 (cotización 2027 provisional)' : 'Orden PJC/297/2026 (cotización 2026)');
+  setT('nota-smi', es27 ? 'SMI 2027: 1.286€/mes (14 pagas)' : 'SMI 2026: 1.221€/mes (14 pagas). Desde el 1 de enero de 2027: 1.286€');
+
   const bruto_anual = bruto_mes * num_pagas;
   // Base de cotización mensual: incluye el prorrateo de las pagas extra
   const remuneracion_mes = bruto_anual / 12;
-  const base_min_grupo = (F.RG.basesMinMensuales[grupo] || F.RG.baseMinDiaria * 30) * jornada_pct;
-  const base_cotizacion = Math.min(F.RG.baseMaxima, Math.max(remuneracion_mes, base_min_grupo));
-  const solid = F.solidaridadMensual(remuneracion_mes);
+  const base_min_grupo = (RG.basesMinMensuales[grupo] || RG.baseMinDiaria * 30) * jornada_pct;
+  const base_cotizacion = Math.min(RG.baseMaxima, Math.max(remuneracion_mes, base_min_grupo));
+  const solid = F.solidaridadMensual(remuneracion_mes, RG);
 
   // SS empresa
-  const E = F.RG.empresa, T = F.RG.trabajador;
+  const E = RG.empresa, T = RG.trabajador;
   const t_des_emp = temporal ? E.desempleoTemp : E.desempleoIndef;
   const ss_emp_cc = base_cotizacion * E.cc;
   const ss_emp_desempleo = base_cotizacion * t_des_emp;
@@ -414,7 +436,7 @@ function calcular(){
 
   // Retención IRPF (procedimiento general art. 82-86 RIRPF)
   const fam = datosFamiliares(situacion, num_hijos);
-  const irpf_pct = F.tipoRetencionNomina(bruto_anual, ss_trab_total * 12, fam);
+  const irpf_pct = F.tipoRetencionNomina(bruto_anual, ss_trab_total * 12, es27 ? Object.assign({}, fam, { ejercicio: 2027 }) : fam);
   const irpf_mes = bruto_mes * irpf_pct;
 
   // Nómina de un mes ordinario
@@ -425,15 +447,17 @@ function calcular(){
   if(avisoEl){
     if(remuneracion_mes < base_min_grupo){
       avisoEl.style.display = 'flex';
-      avisoEl.innerHTML = `⚠️ <span>La remuneración mensual con pagas prorrateadas (<strong>${fmt(remuneracion_mes)}</strong>) está por debajo de la base mínima del Grupo ${grupo} (<strong>${fmt(base_min_grupo)}</strong>). Se cotiza por la base mínima. Comprueba también el SMI 2026 (1.221 €/mes en 14 pagas a jornada completa).</span>`;
-    } else if(remuneracion_mes > F.RG.baseMaxima){
+      avisoEl.innerHTML = `⚠️ <span>La remuneración mensual con pagas prorrateadas (<strong>${fmt(remuneracion_mes)}</strong>) está por debajo de la base mínima del Grupo ${grupo} (<strong>${fmt(base_min_grupo)}</strong>). Se cotiza por la base mínima. Comprueba también el SMI ${es27 ? '2027 (1.286' : '2026 (1.221'} €/mes en 14 pagas a jornada completa).</span>`;
+    } else if(remuneracion_mes > RG.baseMaxima){
       avisoEl.style.display = 'flex';
-      avisoEl.innerHTML = `ℹ️ <span>La remuneración supera la base máxima (${fmt(F.RG.baseMaxima)}). Se cotiza por la base máxima y sobre el exceso se aplica la cotización adicional de solidaridad.</span>`;
+      avisoEl.innerHTML = `ℹ️ <span>La remuneración supera la base máxima (${fmt(RG.baseMaxima)}). Se cotiza por la base máxima y sobre el exceso se aplica la cotización adicional de solidaridad.</span>`;
     } else {
       avisoEl.style.display = 'none';
     }
   }
-  ultimo = { irpf_pct, t_des_emp, t_des_trab };
+  ultimo = { irpf_pct, t_des_emp, t_des_trab, anio: anio(), meiEmp: E.mei, meiTrab: T.mei };
+  setT('d-ss-mei-pct', fmtP(E.mei));
+  setT('d2-ss-mei-pct', fmtP(T.mei));
 
   // ── RESULTADO PRINCIPAL ──
   set('r-coste-mes', coste_mes);
@@ -513,7 +537,7 @@ function exportPDF(){
   .tot td{background:#e0f0ea;font-weight:600;color:#0f5235}
   .ftr{margin-top:14px;font-size:10px;color:#8c8b84;text-align:center;border-top:1px solid #edeae0;padding-top:10px}
   @media print{body{padding:20px}}</style></head><body>
-  <div class="hdr"><div><h1>NormaAlerta — Simulador de nómina y costes laborales 2026</h1><p style="font-size:10px;color:#8c8b84">normaalerta.com · Cálculo orientativo</p></div></div>
+  <div class="hdr"><div><h1>NormaAlerta — Simulador de nómina y costes laborales ${ultimo.anio || '2026'}${ultimo.anio === '2027' ? ' (provisional)' : ''}</h1><p style="font-size:10px;color:#8c8b84">normaalerta.com · Cálculo orientativo</p></div></div>
   <div class="grid">
     <div class="card"><label>Salario bruto/mes</label><span>${fmtN(bruto)} €</span></div>
     <div class="card"><label>Número de pagas</label><span>${pagas} pagas/año</span></div>
@@ -534,7 +558,7 @@ function exportPDF(){
     <tr><td>SS empresa — Desempleo</td><td>${fmtP(ultimo.t_des_emp)}</td><td class="r">${document.getElementById('d-ss-desempleo').textContent}</td></tr>
     <tr><td>SS empresa — FOGASA</td><td>0,20%</td><td class="r">${document.getElementById('d-ss-fogasa').textContent}</td></tr>
     <tr><td>SS empresa — Formación profesional</td><td>0,60%</td><td class="r">${document.getElementById('d-ss-fp').textContent}</td></tr>
-    <tr><td>SS empresa — MEI</td><td>0,75%</td><td class="r">${document.getElementById('d-ss-mei').textContent}</td></tr>
+    <tr><td>SS empresa — MEI</td><td>${fmtP(ultimo.meiEmp || 0.0075)}</td><td class="r">${document.getElementById('d-ss-mei').textContent}</td></tr>
     <tr><td>SS empresa — AT/EP (aprox.) y solidaridad</td><td>~1,50%</td><td class="r">${document.getElementById('d-ss-atep').textContent}</td></tr>
     <tr class="tot"><td colspan="2">COSTE TOTAL EMPRESA/MES</td><td class="r">${document.getElementById('d-total-emp').textContent}</td></tr>
   </table>
@@ -545,11 +569,11 @@ function exportPDF(){
     <tr><td>− SS trabajador — Contingencias comunes</td><td>4,70%</td><td class="r">${document.getElementById('d2-ss-cc').textContent}</td></tr>
     <tr><td>− SS trabajador — Desempleo</td><td>${fmtP(ultimo.t_des_trab)}</td><td class="r">${document.getElementById('d2-ss-desempleo').textContent}</td></tr>
     <tr><td>− SS trabajador — Formación profesional</td><td>0,10%</td><td class="r">${document.getElementById('d2-ss-fp').textContent}</td></tr>
-    <tr><td>− SS trabajador — MEI y solidaridad</td><td>0,15%</td><td class="r">${document.getElementById('d2-ss-mei').textContent}</td></tr>
+    <tr><td>− SS trabajador — MEI y solidaridad</td><td>${fmtP(ultimo.meiTrab || 0.0015)}</td><td class="r">${document.getElementById('d2-ss-mei').textContent}</td></tr>
     <tr><td>− Retención IRPF estimada</td><td>${irpf}</td><td class="r">${document.getElementById('d2-irpf').textContent}</td></tr>
     <tr class="tot"><td colspan="2">SALARIO NETO</td><td class="r">${document.getElementById('d2-neto').textContent}</td></tr>
   </table>
-  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo: Orden PJC/297/2026 (cotización) y procedimiento de retención del RIRPF con escala estatal + autonómica tipo. Consulta con tu gestoría para un cálculo exacto.</div>
+  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo: ${ultimo.anio === '2027' ? 'RDL 46/2026 y SMI 2027, cotización 2027 provisional pendiente de la orden anual' : 'Orden PJC/297/2026 (cotización)'} y procedimiento de retención del RIRPF con escala estatal + autonómica tipo. Consulta con tu gestoría para un cálculo exacto.</div>
   <script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }
