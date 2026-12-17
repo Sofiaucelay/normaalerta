@@ -8,11 +8,11 @@
   <meta name="keywords" content="smi 2027, calculadora smi 2027, subida salario mínimo 2027, coste empresa smi 2027, smi 2027 media jornada, smi 2027 12 pagas">
   <meta name="author" content="NormaAlerta">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://normaalerta.com/calculadora-smi-2027.html">
+  <link rel="canonical" href="https://www.normaalerta.com/calculadora-smi-2027.html">
   <meta property="og:title" content="Calculadora SMI 2027: Sueldo Neto y Coste para la Empresa | NormaAlerta">
   <meta property="og:description" content="SMI 2027: 1.286 € al mes en 14 pagas. Calcula cuánto cobrarás en neto o cuánto le sube el coste a tu empresa. Jornada completa o parcial. Gratis.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://normaalerta.com/calculadora-smi-2027.html">
+  <meta property="og:url" content="https://www.normaalerta.com/calculadora-smi-2027.html">
   <meta property="og:site_name" content="NormaAlerta">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary">
@@ -259,7 +259,7 @@ function calcular() {
   $('rc-sub').textContent = fmt(r.subidaPaga);
   const pct = n => (n * 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
   const fila = (t, a, b, c, f) => `<tr${c ? ' class="tot"' : ''}><td>${t}</td><td>${(f || fmt)(a)}</td><td>${(f || fmt)(b)}</td></tr>`;
-  const url = 'https://normaalerta.com/calculadora-smi-2027.html' + (emp ? '' : '?soy=trabajador');
+  const url = 'https://www.normaalerta.com/calculadora-smi-2027.html' + (emp ? '' : '?soy=trabajador');
   const cabecera = `Salario mínimo 2027 (${d.horas.toLocaleString('es-ES')} h a la semana, ${d.pagas} pagas)\n- Sueldo actual: ${fmt(d.bruto)} por paga\n- Mínimo legal en 2027: ${fmt(r.minPaga)} por paga\n`;
   if (!emp) {
     const dif = r.neto27 - r.neto26;
