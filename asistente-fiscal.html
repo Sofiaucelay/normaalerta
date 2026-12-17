@@ -345,5 +345,34 @@ function nuevaConversacion(){
 // Init
 actualizarContador();
 </script>
+<!-- relacionados:inicio -->
+<style>
+#na-relacionados{max-width:720px;margin:32px auto 48px;padding:0 0;box-sizing:border-box;font-family:inherit;color:#1c1b18}
+#na-relacionados h2{font-size:20px;font-weight:600;margin:0 0 14px;line-height:1.3}
+#na-relacionados h3{font-size:16px;font-weight:600;margin:24px 0 10px}
+.na-rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.na-rel-card,.na-rel-alerta{display:block;padding:14px 16px;border:1px solid rgba(28,27,24,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit}
+.na-rel-card:hover,.na-rel-alerta:hover{border-color:#1a7a4a}
+.na-rel-card strong{display:block;font-size:15px;margin-bottom:4px;color:#1a7a4a}
+.na-rel-card span{font-size:13px;color:#5a5850;line-height:1.45}
+.na-rel-alerta{margin-bottom:10px}
+.na-rel-meta{display:block;font-size:12px;color:#5a5850;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.na-rel-tit{display:block;font-size:15px;line-height:1.4}
+.na-rel-todas{font-size:14px;color:#1a7a4a}
+.na-rel-mas{display:inline-block;margin-top:12px;font-size:14px;color:#1a7a4a}
+@media (max-width:760px){#na-relacionados{margin:24px 16px 40px}.na-rel-grid{grid-template-columns:1fr}}
+</style>
+<section id="na-relacionados" data-kw="irpf,iva,plazo,cuota" aria-label="Herramientas y novedades relacionadas">
+  <h2>También te puede servir</h2>
+  <div class="na-rel-grid">
+    <a class="na-rel-card" href="/calendario-fiscal.html"><strong>Calendario fiscal 2027</strong><span>Tus plazos de impuestos, según tu caso.</span></a>
+    <a class="na-rel-card" href="/verificador-gastos-deducibles.html"><strong>¿Me puedo deducir esto?</strong><span>36 gastos con porcentaje y condiciones.</span></a>
+    <a class="na-rel-card" href="/traductor-cartas-hacienda.html"><strong>Traductor de cartas de Hacienda</strong><span>Qué significa la carta y qué hacer.</span></a>
+  </div>
+  <a class="na-rel-mas" href="/#herramientas">Ver las 26 herramientas →</a>
+  <div id="na-alertas-rel" hidden></div>
+</section>
+<script defer src="/js/relacionados.js"></script>
+<!-- relacionados:fin -->
 </body>
 </html>

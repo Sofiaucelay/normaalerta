@@ -160,6 +160,12 @@
     transition: box-shadow 0.15s ease;
   }
 
+  .alerta-card.alerta-destacada {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(26,122,74,.18);
+    scroll-margin-top: 16px;
+  }
+
   .alerta-card:hover {
     box-shadow: 0 4px 16px rgba(0,0,0,0.04);
   }
@@ -393,7 +399,7 @@
     }
 
     contenido.innerHTML = `<div class="alertas-list">${filtradas.map(a => `
-      <article class="alerta-card">
+      <article class="alerta-card" id="a-${encodeURIComponent(a.id)}">
         <div class="alerta-tags">
           <span class="tag ${tipoClase[a.tipo] || 'tag-tipo-cambio'}">${tipoLabel[a.tipo] || a.tipo}</span>
           <span class="tag tag-area">${a.area}</span>
@@ -415,6 +421,16 @@
     renderAlertas();
   });
 
+  // Si se llega desde una herramienta (/alertas.html#a-<id>), lleva a esa alerta y la resalta
+  function irAAlerta() {
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('alerta-destacada');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   async function cargarAlertas() {
     try {
       const res = await fetch('/api/alertas');
@@ -422,6 +438,7 @@
       const data = await res.json();
       todasLasAlertas = data.alertas || [];
       renderAlertas();
+      irAAlerta();
     } catch (err) {
       document.getElementById('contenido').innerHTML = `
         <div class="error-state">
