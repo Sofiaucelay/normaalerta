@@ -59,7 +59,9 @@
     return;
   }
 
+  var rel = document.getElementById('na-relacionados');
   var footer = document.querySelector('footer');
-  if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
+  if (rel && rel.parentNode) rel.parentNode.insertBefore(box, rel);
+  else if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
   else document.body.appendChild(box);
 })();
