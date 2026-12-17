@@ -96,9 +96,31 @@
       { desde: 7651.80, hasta: Infinity, tipo: 0.0146, empresa: 0.0122, trabajador: 0.0024 },
     ],
   };
-  function solidaridadMensual(retribucionMensual) {
+  // 2027 PROVISIONAL hasta la orden de cotización 2027:
+  // - Base máxima 5.340,90 € (RDL 46/2026).
+  // - Base mínima grupos 3 a 11 = SMI 2027 con pagas prorrateadas: 18.004 / 12 / 30 = 50,01 €/día → 1.500,30 €/mes
+  //   (mismo cálculo que da 47,48 y 1.424,40 en 2026). Grupos 1 y 2: cifras de 2026 hasta que salga la orden.
+  // - MEI 1 %: 0,83 empresa + 0,17 trabajador.
+  // - Solidaridad 2027: 1,38 / 1,50 / 1,75 % (calendario del art. 19 bis LGSS, +0,23 / +0,25 / +0,29 cada año),
+  //   repartido 5/6 empresa y 1/6 trabajador; tramos sobre la nueva base máxima (100-110 %, 110-150 %, >150 %).
+  const RG_2027 = Object.assign({}, RG, {
+    provisional: true,
+    basesMinMensuales: { 1: 1989.30, 2: 1649.70, 3: 1500.30, 4: 1500.30, 5: 1500.30, 6: 1500.30, 7: 1500.30 },
+    baseMinDiaria: 50.01,
+    baseMaxDiaria: 178.03,
+    baseMaxima: 5340.90,
+    empresa: Object.assign({}, RG.empresa, { mei: 0.0083 }),
+    trabajador: Object.assign({}, RG.trabajador, { mei: 0.0017 }),
+    solidaridad: [
+      { desde: 5340.90, hasta: 5874.99, tipo: 0.0138, empresa: 0.0115, trabajador: 0.0023 },
+      { desde: 5874.99, hasta: 8011.35, tipo: 0.0150, empresa: 0.0125, trabajador: 0.0025 },
+      { desde: 8011.35, hasta: Infinity, tipo: 0.0175, empresa: 0.0146, trabajador: 0.0029 },
+    ],
+  });
+
+  function solidaridadMensual(retribucionMensual, rg) {
     let emp = 0, trab = 0;
-    for (const t of RG.solidaridad) {
+    for (const t of (rg || RG).solidaridad) {
       if (retribucionMensual > t.desde) {
         const tramo = Math.min(retribucionMensual, t.hasta) - t.desde;
         emp += tramo * t.empresa; trab += tramo * t.trabajador;
@@ -318,7 +340,7 @@
   const API = {
     ejercicio: 2026, revisado: '2026-12-16',
     RETA, RETA_2027, rendimientoComputableReta, tramoReta, cuotaReta,
-    RG, solidaridadMensual, SMI, SMI_2027, MEI_2027,
+    RG, RG_2027, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
     cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027,
     irpfAsalariadoAnual, irpfActividadAnual, tipoRetencionNomina, LIMITES_RETENCION,
