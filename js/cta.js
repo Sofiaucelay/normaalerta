@@ -14,6 +14,7 @@
     '#na-cta-semanal a.na-btn{display:inline-block;padding:12px 22px;border-radius:10px;' +
     'background:#1a7a4a;color:#fff;text-decoration:none;font-weight:600;font-size:15px}' +
     '#na-cta-semanal .na-nota{display:block;margin-top:10px;font-size:12px;color:#5a5850}' +
+    '#na-cta-semanal .na-form{margin-top:4px}' +
     '@media (max-width:760px){#na-cta-semanal{margin:32px 16px 24px}}';
 
   var style = document.createElement('style');
@@ -44,18 +45,29 @@
     '<h2>¿Te ha servido? Recibe cada semana lo que cambia para autónomos</h2>' +
     '<p>Un resumen breve con los cambios del BOE y de Hacienda y los plazos que se acercan, ' +
     'explicado en claro y con qué conviene hacer.</p>' +
-    '<a class="na-btn" href="/lista-espera.html">Apuntarme gratis →</a>' +
+    '<div data-na-form data-origen=""></div>' +
     '<span class="na-nota">Gratis · Sin spam · Te das de baja cuando quieras</span>';
 
   if (aviso) {
     box.innerHTML = '<h2>' + aviso.titulo + '</h2><p>' + aviso.texto + '</p>' +
-      '<a class="na-btn" href="/lista-espera.html?aviso=' + clave + '">Quiero el aviso gratis →</a>' +
+      '<div data-na-form data-origen="' + clave + '" data-boton="Quiero el aviso"></div>' +
       '<span class="na-nota">Incluye el resumen semanal · Sin spam · Te das de baja cuando quieras</span>';
+  }
+
+  // Formulario de suscripción en un paso (js/suscribir.js)
+  function cargarFormulario() {
+    if (window.NASuscribir) { window.NASuscribir.montarTodo(); return; }
+    if (document.querySelector('script[src="/js/suscribir.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/js/suscribir.js';
+    s.defer = true;
+    document.head.appendChild(s);
   }
   if (hueco) {
     box.style.margin = '0 0 1rem';
     box.style.maxWidth = 'none';
     hueco.appendChild(box);
+    cargarFormulario();
     return;
   }
 
@@ -64,4 +76,5 @@
   if (rel && rel.parentNode) rel.parentNode.insertBefore(box, rel);
   else if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
   else document.body.appendChild(box);
+  cargarFormulario();
 })();
