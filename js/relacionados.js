@@ -41,6 +41,7 @@
           else if (texto.indexOf(k) !== -1) p += 1;
         });
         var dias = (ahora - new Date(a.fecha).getTime()) / 864e5;
+        if (dias > 300) p = 0;                         // no recomienda alertas de hace casi un año o más
         if (p > 0 && dias >= 0 && dias < 120) p += 1; // prioriza lo reciente
         return { a: a, p: p, i: i };
       });
