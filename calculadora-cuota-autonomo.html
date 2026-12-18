@@ -193,11 +193,18 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
     <div class="resultado-sub" id="resultado-sub">Introduce tus ingresos para ver el resultado</div>
     <div class="resultado-grid">
       <div class="rc"><div class="rc-label">Rdto. neto anual</div><div class="rc-val" id="rc-rdto">—</div></div>
-      <div class="rc"><div class="rc-label">Rdto. neto mensual</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
+      <div class="rc"><div class="rc-label">Rdto. computable/mes (−7 %)</div><div class="rc-val" id="rc-rdto-mes">—</div></div>
       <div class="rc"><div class="rc-label">Tramo asignado</div><div class="rc-val" id="rc-tramo">—</div></div>
       <div class="rc"><div class="rc-label">Base cotización/mes</div><div class="rc-val" id="rc-base">—</div></div>
       <div class="rc"><div class="rc-label" id="l-otro">En 2026</div><div class="rc-val" id="rc-otro">—</div></div>
       <div class="rc"><div class="rc-label">De 2026 a 2027</div><div class="rc-val" id="rc-dif">—</div></div>
+    </div>
+    <div id="chk-base" style="color:#fff;position:relative;margin-top:1rem;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.08);text-align:left">
+      <div style="font-size:14px;font-weight:600;margin-bottom:4px">¿Tienes que cambiar tu base?</div>
+      <div id="chk-plazo" style="font-size:13px;opacity:.85;margin-bottom:10px"></div>
+      <label for="base_actual" style="font-size:12px;opacity:.8;display:block;margin-bottom:4px">Tu base de cotización actual (€/mes). La ves en Import@ss o en tu recibo de autónomo.</label>
+      <input type="number" id="base_actual" min="0" step="0.01" placeholder="Ej.: 960,78" oninput="calcular()" style="width:100%;max-width:220px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);font-size:15px">
+      <div id="chk-res" style="font-size:14px;margin-top:10px;line-height:1.5"></div>
     </div>
     <div class="export-row">
       <button class="btn-export btn-pdf" onclick="exportPDF()">⬇ Descargar PDF</button>
@@ -275,7 +282,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       <div class="consejo-icon">⚠️</div>
       <div>
         <div class="consejo-title">Declara tus ingresos reales — no los estimes a la baja</div>
-        <div class="consejo-desc">Si declaras ingresos inferiores a los reales y la TGSS lo detecta en la regularización de fin de año, tendrás que pagar la diferencia con posibles recargos. Es mejor declarar correctamente desde el principio.</div>
+        <div class="consejo-desc">Si declaras ingresos inferiores a los reales y la TGSS lo detecta en la regularización de fin de año, tendrás que pagar toda la diferencia de una vez, y si no la ingresas en plazo, con recargo. Es mejor ajustar la base desde el principio.</div>
       </div>
     </div>
     <div class="consejo">
@@ -393,6 +400,38 @@ function calcular(){
   document.getElementById('rc-base').textContent = esTarifaPlana ? '—' : fmtN(d.base) + ' €';
 
   renderTabla(d.tramo);
+  comprobarBase(d, esTarifaPlana);
+}
+
+// Ventana de cambio de base: bimestre actual, con efecto el día 1 del mes siguiente
+function plazoCambio(hoy){
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const m = hoy.getMonth();
+  const finMes = m % 2 === 0 ? m + 1 : m;            // último mes del bimestre (0-11)
+  const fin = new Date(hoy.getFullYear(), finMes + 1, 0);
+  const efecto = new Date(hoy.getFullYear(), finMes + 1, 1);
+  const dias = Math.round((new Date(fin.getFullYear(), fin.getMonth(), fin.getDate()) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 864e5);
+  return { texto: `Si la cambias en Import@ss hasta el <strong>${fin.getDate()} de ${MESES[fin.getMonth()]}</strong>, se aplica desde el <strong>1 de ${MESES[efecto.getMonth()]}${efecto.getMonth() === 0 ? ' de ' + efecto.getFullYear() : ''}</strong>` + (dias === 0 ? ' (es hoy).' : ` (quedan ${dias} ${dias === 1 ? 'día' : 'días'}).`), efectoAnio: efecto.getFullYear() };
+}
+
+function comprobarBase(d, esTarifaPlana){
+  const plazo = plazoCambio(new Date());
+  document.getElementById('chk-plazo').innerHTML = '📅 ' + plazo.texto;
+  const res = document.getElementById('chk-res');
+  const actual = v('base_actual');
+  if(esTarifaPlana){ res.innerHTML = 'Con tarifa plana no eliges base: pagas la cuota fija mientras dure.'; return; }
+  if(!actual){ res.innerHTML = 'Escribe tu base actual y te digo si encaja con estos ingresos en ' + anio() + '.'; return; }
+  const p = P();
+  const min = d.base, max = d.tramo.baseMax;
+  if(actual < min - 0.005){
+    const falta = F.round2((min - actual) * p.tipo * 12);
+    res.innerHTML = `🔴 <strong>Tu base es baja para estos ingresos.</strong> La mínima de tu tramo en ${anio()} es ${fmtN(min)} €. Si no la subes, en la regularización te reclamarán unos <strong>${fmtN(falta)} € por año completo</strong>, de una vez.`;
+  } else if(actual > max + 0.005){
+    const sobra = F.round2((actual - max) * p.tipo * 12);
+    res.innerHTML = `🟠 <strong>Tu base es más alta que el máximo de tu tramo</strong> (${fmtN(max)} €). Pagas unos ${fmtN(sobra)} € al año de más. Normalmente te los devuelven en la regularización, pero meses después. Puedes bajarla ya.`;
+  } else {
+    res.innerHTML = `🟢 <strong>Tu base encaja con estos ingresos</strong> (tramo de ${fmtN(min)} € a ${fmtN(max)} € en ${anio()}). No hace falta cambiarla, salvo que quieras cotizar más para la pensión o las bajas.`;
+  }
 }
 
 function resetForm(){
@@ -401,6 +440,7 @@ function resetForm(){
   document.getElementById('gastos').value = 8000;
   document.getElementById('nuevo').value = 'fisica';
   document.getElementById('tarifa_plana').value = 'no';
+  document.getElementById('base_actual').value = '';
   calcular();
 }
 
