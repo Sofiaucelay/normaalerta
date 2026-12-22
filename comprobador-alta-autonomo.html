@@ -170,7 +170,7 @@ const RT = EJ === 2027 ? F.RETA_2027 : F.RETA, SMI_ANUAL = (EJ === 2027 ? F.SMI_
 // Alta fuera de plazo: base mínima del tramo 1 de la tabla general (guía de la Seguridad Social)
 const CUOTA_TARDE = Math.round(RT.tramos.find(t => t.num === '1').baseMin * RT.tipo * 100) / 100;
 const MULTA = { min: 3750, max: 12000 };   // LISOS, arts. 22.7 a) y 40.1 e)
-const eur = (n, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }) + ' €';
+const eur = (n, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }) + '\u00a0€';
 
 function decidir(r) {
   if (r.sit === 'paro') return 'paro';
@@ -216,7 +216,7 @@ function pintar() {
   const ss = { bajo: 'Normalmente no hace falta. Si dudas, pregunta por escrito a la Seguridad Social y guarda la respuesta.', medio: 'Consúltalo antes de seguir. Si se repite, date de alta.', alto: 'Date de alta en Import@ss antes de empezar. Se puede pedir hasta 60 días antes.', jub_ok: 'No hace falta mientras no superes el límite.', jub_no: 'Consulta antes de empezar, también por tu pensión.' }[d];
   let h = caja('✅', 'Qué te toca hacer', 'Son dos altas distintas', `<div class="texto"><p><strong>Hacienda: sí, siempre</strong></p><ul><li>Modelo 036 antes de empezar. Es gratis.</li><li>Haz la factura y declara el IVA de ese trimestre (modelo 303), salvo que tu actividad esté exenta.</li><li>Incluye el ingreso en la renta.</li><li>Si no vas a seguir, presenta la baja en el plazo de un mes.</li></ul><p><strong>Seguridad Social (autónomos)</strong></p><p>${ss}</p></div>`);
   if (r.sit !== 'jub') h += caja('💶', 'Si te das de alta', `Con la tarifa plana: ${eur(RT.tarifaPlana)} al mes${EJ === 2027 ? ' (estimado para 2027)' : ' en 2026'}`,
-    fila(`Alta solo ${r.mes === 1 ? 'ese mes' : 'esos ' + r.mes + ' meses'}`, 'Seguidos. Después pierdes la tarifa plana', eur(c.tpMes)) +
+    (r.mes === 12 ? '' : fila(`Alta solo ${r.mes === 1 ? 'ese mes' : 'esos ' + r.mes + ' meses'}`, 'Seguidos. Después pierdes la tarifa plana', eur(c.tpMes))) +
     fila('Alta los 12 meses', '', eur(c.tp12)) +
     fila('Te quedaría con el alta todo el año', 'Antes de gastos e IRPF', eur(r.ing - c.tp12), 'tot'));
   if (d !== 'jub_ok') h += caja('⚖️', 'Si tenías que estar de alta y no lo estabas', 'Solo si una inspección concluye que la actividad era habitual',
