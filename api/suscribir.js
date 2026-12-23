@@ -7,7 +7,7 @@ const REMITENTE = { name: 'NormaAlerta', email: 'hola@normaalerta.com' };
 
 const AVISOS = {
   smi: 'Te escribiremos cuando se publique la orden de cotización de 2027, con lo que cambia en las nóminas.',
-  cuota: 'Te escribiremos con el resultado de la votación del 22 de diciembre sobre las cuotas de autónomos de 2027.',
+  cuota: 'Las cuotas de autónomos de 2027 ya están confirmadas: el Congreso convalidó el decreto el 22 de diciembre. Te avisaremos cuando salga la orden de cotización de 2027.',
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

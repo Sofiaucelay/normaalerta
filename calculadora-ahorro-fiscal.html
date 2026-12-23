@@ -617,7 +617,7 @@ function calcular(){
   if(regimen === 'simplificada'){
     const G = NA2026.gdj(2026);
     gdj = Math.min(rn_previo * G.pct, G.limiteAnual);
-    gdj_texto = `10% sobre ${fmt(rn_previo)} de rendimiento neto = ${fmt(gdj)} (máximo 3.000€ en 2026). RDL 43/2026, en vigor y pendiente de convalidar el 22 de diciembre.`;
+    gdj_texto = `10% sobre ${fmt(rn_previo)} de rendimiento neto = ${fmt(gdj)} (máximo 3.000€ en 2026). RDL 43/2026, convalidado el 22 de diciembre de 2026.`;
   } else {
     gdj_texto = 'No aplica en Estimación Directa Normal.';
   }
