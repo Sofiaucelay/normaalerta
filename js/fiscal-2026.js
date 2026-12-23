@@ -10,10 +10,10 @@
    - RDL 5/2026 (convalidado): deducción IRPF perceptores de SMI.
    - RD 126/2026: SMI 2026 = 1.221 €/mes x 14.
    - RDL 43/2026, de 24 de noviembre (BOE 25-11-2026): difícil justificación 2026 al 10 %, máx. 3.000 €.
-     EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026). Si se deroga: GDJ_POR_EJERCICIO[2026]
+     CONVALIDADO por la Diputación Permanente el 22-12-2026. Si se deroga: GDJ_POR_EJERCICIO[2026]
      vuelve a { pct: 0.05, limiteAnual: 2000 }.
    - RDL 46/2026 (BOE 16-12-2026): tablas RETA prorrogadas a 2027, MEI 1 %, base máxima 5.340,90 €.
-     EN VIGOR, PENDIENTE DE CONVALIDACIÓN (votación prevista 22-12-2026).
+     CONVALIDADO por la Diputación Permanente el 22-12-2026.
    - Ley 27/2014 LIS art. 29 y DT 44ª (redacción Ley 7/2024): tipos IS.
    - Ley 58/2003 LGT art. 26 y 27 (redacción Ley 11/2021): recargos e intereses.
    - Presupuestos 2023 prorrogados: interés de demora 4,0625 %.

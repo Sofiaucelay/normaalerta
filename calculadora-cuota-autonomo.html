@@ -181,7 +181,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         ℹ️ <span>La Seguridad Social asigna el tramo con tu <strong>rendimiento neto</strong> (ingresos − gastos, sin restar la cuota de autónomo) menos una deducción por gastos genéricos del <strong>7 %</strong> (3 % si eres societario). La calculadora la aplica automáticamente.</span>
       </div>
       <div class="info-box" id="aviso-2027">
-        ⚠️ <span>Las cuotas de 2027 están en el <strong>Real Decreto-ley 46/2026</strong> (BOE de 16 de diciembre). Está en vigor, pero el Congreso tiene que convalidarlo: la votación está prevista para el <strong>22 de diciembre</strong>.</span>
+        ✅ <span>Las cuotas de 2027 están en el <strong>Real Decreto-ley 46/2026</strong> (BOE de 16 de diciembre), convalidado por la Diputación Permanente del Congreso el <strong>22 de diciembre de 2026</strong>. Falta la orden de cotización de 2027, que puede ajustar alguna cifra.</span>
       </div>
     </div>
   </div>
@@ -302,7 +302,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 const F = window.NA2026;
 const ANIOS = {
   2026: { p: F.RETA, norma: 'Orden PJC/297/2026', fuente: 'Orden PJC/297/2026 (BOE 31-mar-2026)' },
-  2027: { p: F.RETA_2027, norma: 'Real Decreto-ley 46/2026', fuente: 'Real Decreto-ley 46/2026 (BOE 16-dic-2026), pendiente de convalidar' },
+  2027: { p: F.RETA_2027, norma: 'Real Decreto-ley 46/2026', fuente: 'Real Decreto-ley 46/2026 (BOE 16-dic-2026), convalidado el 22-dic-2026' },
 };
 function anio(){ return document.getElementById('anio').value; }
 function P(a){ return ANIOS[a || anio()].p; }
