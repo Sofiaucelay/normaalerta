@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Tengo que Darme de Alta como Autónomo? Test | NormaAlerta</title>
+  <meta name="description" content="Trabajos puntuales sin ser autónomo: comprueba si tendrías que darte de alta, qué pide Hacienda, cuánto cuesta la cuota y qué sanciones hay. Gratis y sin registro.">
+  <meta name="author" content="NormaAlerta">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.normaalerta.com/comprobador-alta-autonomo.html">
+  <meta property="og:title" content="¿Tengo que Darme de Alta como Autónomo? Test | NormaAlerta">
+  <meta property="og:description" content="Trabajos puntuales sin ser autónomo: comprueba si tendrías que darte de alta, qué pide Hacienda, cuánto cuesta la cuota y qué sanciones hay. Gratis y sin registro.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.normaalerta.com/comprobador-alta-autonomo.html">
+  <meta property="og:site_name" content="NormaAlerta">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="¿Tengo que Darme de Alta como Autónomo? Test | NormaAlerta">
+  <meta name="twitter:description" content="Trabajos puntuales sin ser autónomo: comprueba si tendrías que darte de alta, qué pide Hacienda, cuánto cuesta la cuota y qué sanciones hay. Gratis y sin registro.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1a7a4a;--green-mid:#22a07a;--green-light:#e0f0ea;--green-dark:#0f5235;--ink:#1c1b18;--ink2:#4a4944;--ink3:#8c8b84;--paper:#f7f5ee;--paper2:#edeae0;--white:#ffffff;--border:rgba(28,27,24,0.1);--border2:rgba(28,27,24,0.18);--amber:#b45309;--amber-light:#fef3c7;--red:#dc2626;--red-light:#fef2f2;--blue-light:#eff6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-size:17px;font-weight:500;color:var(--white);display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:24px;height:24px}
+.nav-badge{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7)}
+.page{max-width:800px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.page-header{margin-bottom:2rem;text-align:center}
+.modelo-badge{display:inline-block;background:var(--green);color:var(--white);font-size:12px;font-weight:500;padding:4px 12px;border-radius:6px;font-family:'DM Mono',monospace;margin-bottom:.75rem}
+.page-title{font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;letter-spacing:-.5px;margin-bottom:.5rem}
+.page-title em{font-style:italic;color:var(--green)}
+.page-subtitle{font-size:14px;color:var(--ink3);max-width:560px;margin:0 auto}
+.section{background:var(--white);border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden}
+.section-header{padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.section-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--green-light)}
+.section-title{font-size:15px;font-weight:500;flex:1}
+.section-subtitle{font-size:12px;color:var(--ink3);margin-top:1px}
+.section-body{padding:1.25rem}
+.q{padding:1rem 0;border-bottom:1px solid var(--border)}
+.q:last-child{border-bottom:none}
+.q[hidden]{display:none}
+.q-title{font-size:14px;font-weight:500;margin-bottom:.15rem}
+.q-help{font-size:12px;color:var(--ink3);margin-bottom:.6rem}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:.6rem .75rem;border:1px solid var(--border2);border-radius:9px;cursor:pointer;font-size:13px;background:var(--white);transition:all .12s}
+.opt:hover{border-color:var(--green)}
+.opt input{margin-top:3px;accent-color:var(--green)}
+.opt.sel{border-color:var(--green);background:var(--green-light)}
+.opt small{display:block;color:var(--ink3);font-size:11.5px}
+.result{border-radius:14px;padding:1.4rem;margin:1rem 0;border:1px solid var(--border)}
+.result.si{background:#fff7ed;border-color:rgba(180,83,9,.3)}
+.result.no{background:var(--green-light);border-color:rgba(26,122,74,.25)}
+.result.info{background:var(--blue-light);border-color:rgba(37,99,235,.2)}
+.r-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.2rem}
+.r-title{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:300;line-height:1.25;margin-bottom:.5rem}
+.r-body{font-size:13.5px;color:var(--ink2)}
+.r-body p{margin-bottom:.55rem}
+.r-body ul{margin:.3rem 0 .6rem 1.1rem}
+.r-body li{margin-bottom:.3rem}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.75rem 0}
+.fecha{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:.75rem}
+.fecha .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.fecha .v{font-family:'DM Mono',monospace;font-size:16px;font-weight:500}
+.fecha .s{font-size:11.5px;color:var(--ink3)}
+.info-box{background:var(--amber-light);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:.75rem 1rem;margin:.75rem 0;font-size:12.5px;color:#92400e;display:flex;gap:8px;align-items:flex-start}
+.info-box.green{background:var(--green-light);border-color:rgba(26,122,74,.2);color:var(--green-dark)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:.5rem 1rem;border-radius:8px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;border:1px solid var(--border2);background:var(--white);color:var(--ink)}
+.btn-primary{background:var(--green);border-color:var(--green);color:var(--white)}
+.fuentes{font-size:12px;color:var(--ink3)}
+.fuentes a{color:var(--green)}
+.fuentes li{margin:.2rem 0 .2rem 1rem}
+.revisado{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:1rem}
+@media(max-width:640px){.fechas{grid-template-columns:1fr}nav{padding:0 1rem}}
+@media print{nav,.no-print{display:none}}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nums label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.nums input{width:100%;padding:.6rem .75rem;font-size:16px;font-family:inherit;border:1px solid var(--border2);border-radius:9px;background:var(--white);color:var(--ink)}
+.err{font-size:12.5px;color:var(--red);min-height:1.2em;margin-top:4px}
+.result.alto{background:var(--red-light);border-color:rgba(220,38,38,.25)}
+.fila{display:flex;justify-content:space-between;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.fila:last-child{border-bottom:none}
+.fila small{display:block;font-size:11.5px;color:var(--ink3)}
+.fila b{font-family:'DM Mono',monospace;font-weight:500;text-align:right}
+.fila.tot{font-weight:500}
+.texto{font-size:13.5px;color:var(--ink2)}
+.texto p{margin-bottom:.5rem}.texto ul,.texto ol{margin:.2rem 0 .5rem 1.1rem}.texto li{margin-bottom:.3rem}
+details{border-bottom:1px solid var(--border);padding:.75rem 0}details:last-child{border-bottom:none}
+.faq-h{font-size:13px;font-weight:500;color:var(--green);margin:1.25rem 0 .25rem}.faq-h:first-child{margin-top:0}
+summary{cursor:pointer;font-size:14px;font-weight:500}details .texto{padding-top:.5rem}
+@media(max-width:640px){.nums{grid-template-columns:1fr}}
+</style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/js/cta.js"></script>
+  <script src="/js/fiscal-2026.js"></script>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/">
+    <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="#22a07a" stroke-width="3"/><path d="M50 18C38 18 28 28 28 40L28 57 22 63 22 66 78 66 78 63 72 57 72 40C72 28 62 18 50 18Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/><ellipse cx="50" cy="70" rx="8" ry="8" stroke="white" stroke-width="2.5" fill="none"/><circle cx="74" cy="22" r="13" fill="#f59e0b"/><text x="74" y="27" font-family="Arial" font-size="15" font-weight="700" fill="white" text-anchor="middle">!</text></svg>
+    NormaAlerta <span class="nav-badge">Comprobador</span>
+  </a>
+</nav>
+<div class="page">
+  <div class="page-header">
+    <div class="modelo-badge">TRABAJOS PUNTUALES</div>
+    <h1 class="page-title">¿Tengo que darme de <em>alta como autónomo</em>?</h1>
+    <p class="page-subtitle">Para trabajos sueltos por tu cuenta. Responde a 5 preguntas y verás qué te toca hacer, cuánto cuesta y qué te juegas.</p>
+  </div>
+  <div class="info-box">⚠️ <span><strong>No hay un ingreso máximo que te libre del alta.</strong> Lo que cuenta es si trabajas por tu cuenta de forma habitual. Ganar menos del salario mínimo es solo un indicio a tu favor.</span></div>
+  <div class="section">
+    <div class="section-header"><div class="section-icon">🧾</div><div><div class="section-title">Tu caso</div><div class="section-subtitle">No guardamos tus respuestas</div></div></div>
+    <div class="section-body" id="preguntas">
+<div class="q" role="group" aria-labelledby="q-sit"><div class="q-title" id="q-sit">1. ¿Cuál es tu situación?</div><div class="opts"><label class="opt"><input type="radio" name="sit" value="asal"> <span>Tengo un trabajo con nómina</span></label>
+<label class="opt"><input type="radio" name="sit" value="nada"> <span>No trabajo ni cobro ninguna prestación</span></label>
+<label class="opt"><input type="radio" name="sit" value="paro"> <span>Cobro el paro o un subsidio</span></label>
+<label class="opt"><input type="radio" name="sit" value="jub"> <span>Cobro una pensión de jubilación</span></label>
+</div></div>
+<div class="q" role="group" aria-labelledby="q-freq"><div class="q-title" id="q-freq">2. ¿Cuántas veces harías ese trabajo?</div><div class="opts"><label class="opt"><input type="radio" name="freq" value="una"> <span>Una sola vez<small>Un encargo con principio y final</small></span></label>
+<label class="opt"><input type="radio" name="freq" value="sueltas"> <span>Dos o tres veces al año, sin relación entre ellas</span></label>
+<label class="opt"><input type="radio" name="freq" value="repite"> <span>Muchas veces o casi todos los meses</span></label>
+</div></div>
+<div class="q" role="group" aria-labelledby="q-anun"><div class="q-title" id="q-anun">3. ¿Ofreces ese servicio al público?</div><div class="opts"><label class="opt"><input type="radio" name="anun" value="no"> <span>No, me ha salido el encargo</span></label>
+<label class="opt"><input type="radio" name="anun" value="si"> <span>Sí<small>Web, redes, tarjetas, plataformas, local…</small></span></label>
+</div></div>
+<div class="q" role="group" aria-labelledby="q-fijo"><div class="q-title" id="q-fijo">4. ¿Tienes un cliente fijo o un acuerdo que continúa?</div><div class="opts"><label class="opt"><input type="radio" name="fijo" value="no"> <span>No</span></label>
+<label class="opt"><input type="radio" name="fijo" value="si"> <span>Sí</span></label>
+</div></div>
+<div class="q" role="group" aria-labelledby="q-num"><div class="q-title" id="q-num">5. ¿Cuánto y durante cuánto tiempo?</div><div class="q-help">Una estimación basta.</div>
+<div class="nums"><div><label for="ing">Ingresos al año por estos trabajos, sin IVA (€)</label><input id="ing" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej.: 300"></div><div><label for="mes">Meses del año en los que trabajarías</label><input id="mes" type="number" min="1" max="12" step="1" inputmode="numeric" value="1"></div></div><div class="err" id="err" aria-live="polite"></div></div>
+    </div>
+  </div>
+  <div id="resultado" aria-live="polite"></div>
+  <div id="detalle"></div>
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:1rem 0">
+    <button class="btn" type="button" onclick="reiniciar()">↺ Empezar de nuevo</button>
+    <button class="btn btn-primary" type="button" onclick="window.print()">🖨 Imprimir o guardar en PDF</button>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon">❓</div><div><div class="section-title">Dudas frecuentes</div></div></div>
+    <div class="section-body">
+      <h3 class="faq-h">Antes de aceptar el trabajo</h3>
+      <details><summary>¿Hay un mínimo de ingresos por debajo del cual no tengo que hacer nada?</summary><div class="texto"><p>No. En la Seguridad Social cuenta si la actividad es habitual, no una cifra. En Hacienda, por norma general, tienes que darte de alta aunque sea un solo trabajo y cobres poco.</p></div></details>
+      <details><summary>¿Y si no sé si me saldrán más trabajos?</summary><div class="texto"><p>Valora cada encargo antes de aceptarlo. Si empieza a repetirse, tienes un cliente fijo o te anuncias, date de alta antes de seguir. Puedes pedir el alta hasta 60 días antes de empezar.</p></div></details>
+      <details><summary>¿Puede contratarme el cliente en lugar de pedirme factura?</summary><div class="texto"><p>Sí, si es una empresa o un autónomo y el trabajo encaja en un contrato laboral. Entonces te da de alta quien te contrata y no tienes que facturar.</p><p>Si trabajas bajo su dirección y su organización, eso no es trabajo autónomo: lo que corresponde es un contrato, no una factura.</p></div></details>
+      <details><summary>¿Puedo facturar a través de una cooperativa?</summary><div class="texto"><p>Con mucha cautela. El Ministerio de Empleo descalificó a Fidelis Factu (conocida como Factoo) tras un informe de la Inspección de Trabajo, que consideraba que sus socios eran, en general, trabajadores por cuenta propia. Usar una cooperativa no te asegura que no tengas que darte de alta.</p></div></details>
+      <details><summary>Cobro el paro u otra ayuda. ¿Puedo hacer un trabajo suelto?</summary><div class="texto"><p><strong>Paro o subsidio:</strong> pregunta al SEPE antes de empezar. Un solo trabajo puede hacerte perder la prestación.</p><p><strong>Ingreso mínimo vital:</strong> es compatible con trabajar, pero tienes que comunicar los cambios que puedan afectar a la prestación en un plazo de 30 días naturales.</p><p>Si cobras otra ayuda, consulta sus condiciones antes de aceptar el trabajo.</p></div></details>
+      <details><summary>Tengo nómina. ¿Me libra del alta?</summary><div class="texto"><p>No. Si la actividad por tu cuenta es habitual, tienes que estar de alta en los dos sitios. Que sea algo secundario puede contar a tu favor, pero no es una garantía.</p></div></details>
+      <h3 class="faq-h">La factura y los impuestos</h3>
+      <details><summary>¿Puedo hacer una factura sin ser autónomo?</summary><div class="texto"><p>Sí, si el trabajo es puntual. Date de alta en Hacienda con el modelo 036, haz la factura, declara los impuestos y presenta la baja si no vas a seguir.</p></div></details>
+      <details><summary>¿Tengo que poner IVA aunque sea un solo trabajo?</summary><div class="texto"><p>Por norma general, sí, salvo que tu actividad esté exenta. Para el IVA no importa si trabajas de forma habitual o puntual, según la Dirección General de Tributos (consulta V2274-22). El tipo general es el 21 %.</p></div></details>
+      <details><summary>¿Tengo que poner retención de IRPF?</summary><div class="texto"><p>Si es una actividad profesional y tu cliente es una empresa o un autónomo, sí: el 15 %, o el 7 % en el año en que empiezas y los dos siguientes. A un particular no se le pone retención.</p></div></details>
+      <details><summary>¿Y si me pagan en efectivo o por Bizum?</summary><div class="texto"><p>Las obligaciones son las mismas cobres como cobres. Pero hay un límite: si trabajas como profesional, no se puede pagar en efectivo una operación de 1.000 € o más. La multa es del 25 % de lo pagado en efectivo y puede recaer en quien paga y en quien cobra.</p></div></details>
+      <details><summary>Me pagan por dar un curso o una charla. ¿Es lo mismo?</summary><div class="texto"><p>No siempre. Si solo das la charla y no organizas tú la actividad, puede contar como rendimiento del trabajo, con una retención del 15 %, y no como actividad económica. Pregunta a quien te paga cómo lo va a declarar.</p></div></details>
+      <details><summary>Vendo cosas usadas por internet. ¿Tengo que darme de alta?</summary><div class="texto"><p>No, si vendes tus propias cosas usadas de forma puntual y sin intención de continuar. Es distinto si compras para revender o vendes de forma continua: eso ya puede ser una actividad económica.</p></div></details>
+      <h3 class="faq-h">El alta de autónomo</h3>
+      <details><summary>¿Me doy de alta con la tarifa plana para un solo trabajo?</summary><div class="texto"><p>Piénsalo antes. Si te das de baja, pierdes la tarifa plana, y para volver a tenerla necesitas tres años sin estar de alta. También la pierdes si te das de alta después de haber empezado.</p><p>Suele compensar guardarla para cuando tengas trabajo previsto durante varios meses.</p></div></details>
+      <details><summary>Si me doy de alta a mitad de mes, ¿pago el mes entero?</summary><div class="texto"><p>No, si pides el alta a tiempo. Las tres primeras altas de cada año cuentan desde el día en que empiezas. Si la pides tarde, pagas el mes completo.</p></div></details>
+      <details><summary>¿Puedo darme de alta y de baja varias veces al año?</summary><div class="texto"><p>Sí, pero solo las tres primeras altas del año cuentan desde el día exacto. Además, con la primera baja pierdes la tarifa plana.</p></div></details>
+      <h3 class="faq-h">Sanciones</h3>
+      <details><summary>¿Me pueden multar sin más?</summary><div class="texto"><p>No. Antes tiene que haber un expediente:</p><ol><li>Recogen pruebas: facturas, cobros, anuncios.</li><li>Te notifican un acta con los hechos y la sanción propuesta.</li><li>Tienes 15 días hábiles para presentar alegaciones y pruebas.</li><li>Resuelven, y puedes recurrir.</li></ol><p>Lo que el inspector comprueba directamente se da por cierto salvo prueba en contra. Por eso conviene guardar el encargo por escrito, con fecha de inicio y de fin.</p></div></details>
+      <details><summary>Ya hice un trabajo y no me di de alta. ¿Qué hago?</summary><div class="texto"><p>Arréglalo antes de que te lo reclamen, porque suele salir más barato. En Hacienda, presentar tarde el modelo 036 sin que te lo pidan reduce la multa de 400 € a 200 €. Declara también los impuestos de esa factura.</p><p>Si la actividad era habitual, consulta con una gestoría cómo regularizar las cuotas de autónomo.</p></div></details>
+      <details><summary>¿Cómo puede enterarse la Administración?</summary><div class="texto"><p>La Seguridad Social puede darte de alta de oficio con los datos que ya tenga o después de una inspección. Además, las plataformas digitales informan a Hacienda de sus vendedores.</p></div></details>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon">📚</div><div><div class="section-title">De dónde salen estas respuestas</div></div></div>
+    <div class="section-body fuentes"><ul>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">Ley General de la Seguridad Social</a>: arts. 16 (alta de oficio), 30 (recargos), 213.4 (jubilación) y 305 (quién es autónomo).</li>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060" target="_blank" rel="noopener">Ley sobre Infracciones y Sanciones en el Orden Social</a>: arts. 1, 22.7, 26, 40, 47, 52 y 53.</li>
+      <li>Ley 20/2007, art. 38 ter (tarifa plana). Ley General Tributaria, art. 198 (modelo 036).</li>
+      <li>Dirección General de Tributos, <a href="https://petete.tributos.hacienda.gob.es/consultas/?num_consulta=V2274-22" target="_blank" rel="noopener">consulta V2274-22</a> (IVA y habitualidad).</li>
+      <li>Agencia Tributaria: <a href="https://sede.agenciatributaria.gob.es/Sede/colaborar-agencia-tributaria/denuncias/denuncia-pagos-efectivo.html" target="_blank" rel="noopener">límite de pagos en efectivo</a> y <a href="https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-238-decl_____informacion-parte-operadores-plataformas/preguntas-frecuentes/dac-7-informacion-vendedores.html" target="_blank" rel="noopener">información de las plataformas</a>.</li>
+      <li><a href="https://www.inclusion.gob.es/web/imv/como-funciona" target="_blank" rel="noopener">Ministerio de Inclusión: ingreso mínimo vital</a>.</li>
+      <li><a href="https://prensa.mites.gob.es/WebPrensa/noticias/laboral/detalle/3111" target="_blank" rel="noopener">Ministerio de Trabajo: descalificación de Fidelis Factu</a>.</li>
+      <li><a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones.html" target="_blank" rel="noopener">Agencia Tributaria: retenciones</a>.</li>
+      <li>Tribunal Supremo, sentencia 941/2025, de 10 de julio (salario mínimo y habitualidad).</li>
+      <li><a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia" target="_blank" rel="noopener">Seguridad Social: guía de trabajo autónomo</a>.</li>
+      <li><a href="https://sede.agenciatributaria.gob.es/Sede/procedimientos/G322.shtml" target="_blank" rel="noopener">Agencia Tributaria: modelo 036</a>.</li></ul>
+      <p style="margin-top:.5rem">El nivel de riesgo es un criterio orientativo de NormaAlerta, no una regla oficial. No sustituye a tu gestoría ni a un abogado laboralista.</p>
+    </div>
+  </div>
+  <p class="revisado">Revisado el 22 de diciembre de 2026 · NormaAlerta</p>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const F = window.NA2026;
+const HOY = new Date(), EJ = HOY.getFullYear() >= 2027 ? 2027 : 2026;
+const RT = EJ === 2027 ? F.RETA_2027 : F.RETA, SMI_ANUAL = (EJ === 2027 ? F.SMI_2027 : F.SMI).anual;
+// Alta fuera de plazo: base mínima del tramo 1 de la tabla general (guía de la Seguridad Social)
+const CUOTA_TARDE = Math.round(RT.tramos.find(t => t.num === '1').baseMin * RT.tipo * 100) / 100;
+const MULTA = { min: 3750, max: 12000 };   // LISOS, arts. 22.7 a) y 40.1 e)
+const eur = (n, d = 2) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }) + '\u00a0€';
+
+function decidir(r) {
+  if (r.sit === 'paro') return 'paro';
+  if (r.sit === 'jub') return r.ing <= SMI_ANUAL ? 'jub_ok' : 'jub_no';
+  const p = { una: 0, sueltas: 2, repite: 4 }[r.freq] + (r.anun === 'si' ? 2 : 0) + (r.fijo === 'si' ? 2 : 0) + (r.ing > SMI_ANUAL ? 2 : 0);
+  return p <= 1 ? 'bajo' : p <= 3 ? 'medio' : 'alto';
+}
+function costes(r) {
+  const c = r.mes * CUOTA_TARDE;
+  return { cuotas: c, min: c * 1.2 + MULTA.min, max: c * 1.35 + MULTA.max, tpMes: r.mes * RT.tarifaPlana, tp12: 12 * RT.tarifaPlana };
+}
+const TXT = {
+  bajo: ['no', 'Riesgo bajo', 'Parece un trabajo aislado', '<p>Lo normal es que no necesites el alta en autónomos. <strong>En Hacienda sí tienes que darte de alta</strong>, aunque sea un solo trabajo.</p>'],
+  medio: ['si', 'Riesgo medio', 'Tu caso no está claro', '<p>La Seguridad Social podría verlo como una actividad habitual. Consulta tu caso antes de aceptar más encargos.</p>'],
+  alto: ['alto', 'Riesgo alto', 'Lo prudente es darte de alta', '<p>Tiene señales claras de actividad habitual. Date de alta en Hacienda y en la Seguridad Social <strong>antes de empezar</strong>.</p>'],
+  paro: ['alto', 'Para antes de aceptar', 'Habla primero con el SEPE', '<p>Trabajar por tu cuenta mientras cobras el paro, fuera de los casos permitidos, es una infracción muy grave. Puedes perder la prestación y tener que devolver lo cobrado, <strong>aunque sea un solo trabajo</strong>.</p><p>Hay opciones para compatibilizar el paro con el alta de autónomo. Pregunta por ellas antes de empezar.</p>'],
+  jub_ok: ['no', 'Riesgo bajo', 'No superas el límite de la jubilación', `<p>Con pensión de jubilación puedes trabajar por tu cuenta sin alta en autónomos si tus ingresos anuales no superan el salario mínimo: ${eur(SMI_ANUAL, 0)} en ${EJ}. <strong>En Hacienda sí tienes que darte de alta.</strong></p><p>Suma todos tus trabajos por cuenta propia del año.</p>`],
+  jub_no: ['alto', 'Riesgo alto', 'Superas el límite de la jubilación', `<p>El límite es el salario mínimo anual: ${eur(SMI_ANUAL, 0)} en ${EJ}. Por encima puede afectar a tu pensión y obligarte a darte de alta. Consulta a la Seguridad Social antes de empezar.</p>`],
+};
+const fila = (t, s, v, c = '') => `<div class="fila ${c}"><span>${t}${s ? `<small>${s}</small>` : ''}</span><b>${v}</b></div>`;
+const caja = (i, t, s, b) => `<div class="section"><div class="section-header"><div class="section-icon">${i}</div><div><div class="section-title">${t}</div>${s ? `<div class="section-subtitle">${s}</div>` : ''}</div></div><div class="section-body">${b}</div></div>`;
+
+function leer() {
+  const v = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
+  const a = $('#ing').value, m = $('#mes').value;
+  let e = '';
+  if (a !== '' && !(+a >= 0)) e = 'Los ingresos tienen que ser 0 € o más.';
+  else if (!Number.isInteger(+m) || +m < 1 || +m > 12) e = 'Los meses tienen que ir de 1 a 12.';
+  else if (v('sit') && v('freq') && v('anun') && v('fijo') && a === '') e = 'Escribe los ingresos para ver el resultado.';
+  $('#err').textContent = e;
+  const r = { sit: v('sit'), freq: v('freq'), anun: v('anun'), fijo: v('fijo'), ing: +a, mes: +m };
+  r.ok = !e && a !== '' && r.sit && r.freq && r.anun && r.fijo;
+  return r;
+}
+function pintar() {
+  document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+  const r = leer();
+  if (!r.ok && !(r.sit === 'paro')) { $('#resultado').innerHTML = $('#detalle').innerHTML = ''; return; }
+  const d = decidir(r), t = TXT[d];
+  $('#resultado').innerHTML = `<div class="result ${t[0]}"><div class="r-label">${t[1]}</div><div class="r-title">${t[2]}</div><div class="r-body">${t[3]}${r.sit === 'asal' && d !== 'bajo' ? '<p>Tener una nómina no te libra del alta.</p>' : ''}</div></div>`;
+  if (d === 'paro') { $('#detalle').innerHTML = ''; return; }
+  const c = costes(r);
+  const ss = { bajo: 'Normalmente no hace falta. Si dudas, pregunta por escrito a la Seguridad Social y guarda la respuesta.', medio: 'Consúltalo antes de seguir. Si se repite, date de alta.', alto: 'Date de alta en Import@ss antes de empezar. Se puede pedir hasta 60 días antes.', jub_ok: 'No hace falta mientras no superes el límite.', jub_no: 'Consulta antes de empezar, también por tu pensión.' }[d];
+  let h = caja('✅', 'Qué te toca hacer', 'Son dos altas distintas', `<div class="texto"><p><strong>Hacienda: sí, aunque sea un solo trabajo</strong></p><ul><li>Modelo 036 antes de empezar. Es gratis.</li><li>Haz la factura y declara el IVA de ese trimestre (modelo 303), salvo que tu actividad esté exenta.</li><li>Incluye el ingreso en la renta.</li><li>Si no vas a seguir, presenta la baja en el plazo de un mes.</li></ul><p><strong>Seguridad Social (autónomos)</strong></p><p>${ss}</p></div>`);
+  if (r.sit !== 'jub') h += caja('💶', 'Si te das de alta', `Con la tarifa plana: ${eur(RT.tarifaPlana)} al mes${EJ === 2027 ? ' (estimado para 2027)' : ' en 2026'}`,
+    (r.mes === 12 ? '' : fila(`Alta solo ${r.mes === 1 ? 'ese mes' : 'esos ' + r.mes + ' meses'}`, 'Seguidos. Después pierdes la tarifa plana', eur(c.tpMes))) +
+    fila('Alta los 12 meses', '', eur(c.tp12)) +
+    fila('Te quedaría con el alta todo el año', 'Antes de gastos e IRPF', eur(r.ing - c.tp12), 'tot'));
+  if (d !== 'jub_ok') h += caja('⚖️', 'Si tenías que estar de alta y no lo estabas', 'Solo si una inspección concluye que la actividad era habitual',
+    fila('Cuotas atrasadas', `${r.mes} ${r.mes === 1 ? 'mes' : 'meses'} a ${eur(CUOTA_TARDE)}, sin tarifa plana`, eur(c.cuotas)) +
+    fila('Recargo', 'Del 20 % o del 35 %, según cuándo pagues, más intereses', `${eur(c.cuotas * .2)} a ${eur(c.cuotas * .35)}`) +
+    fila('Multa', 'Grado mínimo: de 3.750 a 7.500 €', `${eur(MULTA.min, 0)} a ${eur(MULTA.max, 0)}`) +
+    fila('Total estimado', '', `${eur(c.min, 0)} a ${eur(c.max, 0)}`, 'tot') +
+    '<p class="fuentes" style="margin-top:.5rem">Aparte, no presentar el modelo 036 en Hacienda: 400 €, o 200 € si lo presentas tarde sin que te lo reclamen.</p>');
+  $('#detalle').innerHTML = h;
+}
+function reiniciar() {
+  document.querySelectorAll('#preguntas input[type=radio]').forEach(i => i.checked = false);
+  $('#ing').value = ''; $('#mes').value = 1; pintar(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#preguntas').addEventListener('input', pintar);
+pintar();
+</script>
+<!-- relacionados:inicio -->
+<style>
+#na-relacionados{max-width:720px;margin:32px auto 48px;padding:0 0;box-sizing:border-box;font-family:inherit;color:#1c1b18}
+#na-relacionados h2{font-size:20px;font-weight:600;margin:0 0 14px;line-height:1.3}
+#na-relacionados h3{font-size:16px;font-weight:600;margin:24px 0 10px}
+.na-rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.na-rel-card,.na-rel-alerta{display:block;padding:14px 16px;border:1px solid rgba(28,27,24,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit}
+.na-rel-card:hover,.na-rel-alerta:hover{border-color:#1a7a4a}
+.na-rel-card strong{display:block;font-size:15px;margin-bottom:4px;color:#1a7a4a}
+.na-rel-card span{font-size:13px;color:#5a5850;line-height:1.45}
+.na-rel-alerta{margin-bottom:10px}
+.na-rel-meta{display:block;font-size:12px;color:#5a5850;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.na-rel-tit{display:block;font-size:15px;line-height:1.4}
+.na-rel-todas{font-size:14px;color:#1a7a4a}
+.na-rel-mas{display:inline-block;margin-top:12px;font-size:14px;color:#1a7a4a}
+@media (max-width:760px){#na-relacionados{margin:24px 16px 40px}.na-rel-grid{grid-template-columns:1fr}}
+</style>
+<section id="na-relacionados" data-kw="alta,reta,tarifa plana,autonomo,cuota" aria-label="Herramientas y novedades relacionadas">
+  <h2>También te puede servir</h2>
+  <div class="na-rel-grid">
+    <a class="na-rel-card" href="/calculadora-cuota-autonomo.html"><strong>Cuota de autónomo 2027</strong><span>Cuánto pagas según tus rendimientos, por tramos.</span></a>
+    <a class="na-rel-card" href="/guia-nuevos-autonomos.html"><strong>Guía de los primeros 90 días</strong><span>Las tareas de un nuevo autónomo, en orden.</span></a>
+    <a class="na-rel-card" href="/calculadora-autonomo-vs-asalariado.html"><strong>¿Autónomo o asalariado?</strong><span>El neto real en cada caso con tus números.</span></a>
+  </div>
+  <a class="na-rel-mas" href="/#herramientas">Ver las 27 herramientas →</a>
+  <div id="na-alertas-rel" hidden></div>
+</section>
+<script defer src="/js/relacionados.js"></script>
+<!-- relacionados:fin -->
+</body>
+</html>
