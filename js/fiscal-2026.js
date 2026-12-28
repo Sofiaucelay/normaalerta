@@ -331,7 +331,7 @@
 
   /* ---------------- Plazos ---------------- */
   const PLAZOS = {
-    trimestral: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '30 de enero' }, // 303 y 130
+    trimestral: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '1 de febrero de 2027 en el 4T de 2026 (27 de enero si domicilias el pago)' }, // 303 y 130. Regla general: 30 de enero o siguiente día hábil. Revisar cada año
     retenciones: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '20 de enero' }, // 111 y 115
   };
 
