@@ -214,7 +214,7 @@ select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,122,74,.1)}
       <div class="plazo-chip">1T <span>→ 20 abril</span></div>
       <div class="plazo-chip">2T <span>→ 20 julio</span></div>
       <div class="plazo-chip">3T <span>→ 20 octubre</span></div>
-      <div class="plazo-chip">4T <span>→ 30 enero</span></div>
+      <div class="plazo-chip">4T 2026 <span>→ 1 febrero 2027 (domiciliado: 27 enero)</span></div>
     </div>
   </div>
 
@@ -687,7 +687,7 @@ function calc(){
   if(cas69>0.005){
     numEl.className='resultado-num positivo';
     const periodo=document.getElementById('periodo').value;
-    const plazos={'1T':'20 de abril','2T':'20 de julio','3T':'20 de octubre','4T':'30 de enero'};
+    const plazos={'1T':'20 de abril','2T':'20 de julio','3T':'20 de octubre','4T':'1 de febrero de 2027 en el 4T de 2026 (27 de enero si domicilias el pago)'};
     statusEl.innerHTML=`<strong>A ingresar en Hacienda</strong> — Plazo: hasta el ${plazos[periodo]||'plazo oficial'}`;
   } else if(cas69<-0.005){
     numEl.className='resultado-num negativo';
@@ -699,7 +699,7 @@ function calc(){
     }
   } else {
     numEl.className='resultado-num';
-    statusEl.innerHTML='Resultado <strong>cero</strong> — No hay cantidad a ingresar ni a compensar';
+    statusEl.innerHTML='Resultado <strong>cero</strong> — No hay cantidad a ingresar ni a compensar, pero debes presentar el modelo';
   }
 
   // RC CARDS

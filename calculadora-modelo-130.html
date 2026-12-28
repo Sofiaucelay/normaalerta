@@ -135,7 +135,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       <div class="plazo-chip">1T <span>→ 20 abril</span></div>
       <div class="plazo-chip">2T <span>→ 20 julio</span></div>
       <div class="plazo-chip">3T <span>→ 20 octubre</span></div>
-      <div class="plazo-chip">4T <span>→ 30 enero</span></div>
+      <div class="plazo-chip">4T 2026 <span>→ 1 febrero 2027 (domiciliado: 27 enero)</span></div>
     </div>
   </div>
 
@@ -285,7 +285,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         </tbody>
       </table>
       <div class="info-box green">
-        ✅ <span>Si el resultado es <strong>cero o negativo</strong>, no hay obligación de pago. Es recomendable presentar igualmente marcando "Resultado negativo/cero" para que conste en AEAT.</span>
+        ✅ <span>Si el resultado es <strong>cero o negativo</strong>, no tienes que pagar, pero si estás obligado a presentar el modelo 130 <strong>debes presentarlo igualmente</strong>, como declaración negativa.</span>
       </div>
     </div>
   </div>
@@ -358,7 +358,7 @@ function calc(){
   numEl.textContent=fmt(Math.max(0,c19));
   if(c19>0.005){
     numEl.className='resultado-num positivo';
-    const plazos=window.NA2026?NA2026.PLAZOS.trimestral:{'1T':'20 de abril','2T':'20 de julio','3T':'20 de octubre','4T':'30 de enero'};
+    const plazos=window.NA2026?NA2026.PLAZOS.trimestral:{'1T':'20 de abril','2T':'20 de julio','3T':'20 de octubre','4T':'1 de febrero de 2027 en el 4T de 2026 (27 de enero si domicilias el pago)'};
     const p=document.getElementById('periodo').value;
     statusEl.innerHTML=`<strong>A ingresar</strong> — Plazo máximo: ${plazos[p]||'fecha oficial'}`;
   } else {
