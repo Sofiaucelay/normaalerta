@@ -1,6 +1,17 @@
 {
  "alertas": [
   {
+   "id": "r7c24a8c1f440",
+   "titulo": "Societarios y familiares colaboradores: la cuota mínima pasaría a unos 474 € en 2027 (proyecto)",
+   "descripcion": "Es un proyecto, no es definitivo. En 2026, los autónomos societarios y los familiares colaboradores han podido seguir pagando de forma provisional sobre una base de 1.000 €, unos 315 € al mes. El proyecto de orden de cotización de 2027 ya no recoge esa opción: la base mínima sería de 1.500,30 €, unos 474 € al mes. Quien paga ahora por 1.000 € notaría una subida de unos 159 € al mes. El proyecto admite alegaciones hasta el 30 de diciembre de 2026 y puede cambiar antes de publicarse en el BOE.",
+   "tipo": "Riesgo",
+   "area": "Laboral",
+   "fecha": "2026-12-18",
+   "queHacer": "Mira en Import@ss sobre qué base estás cotizando. Si es de 1.000 €, cuenta con esta posible subida en tu presupuesto de 2027 y ten en cuenta que la regularización de 2026 se hará con una base mínima de 1.424,40 €. Consulta tu caso con tu gestoría. Actualizaremos esta alerta cuando salga la orden definitiva.",
+   "fuente": "https://participacion.inclusion.gob.es/participacion/downloadFile?blob=Texto+Orden+cotizacion+2027.pdf&norma=2026033",
+   "comprobado": "2026-12-29"
+  },
+  {
    "id": "r88e99dd9cd48",
    "titulo": "Cuota de autónomo 2027: casi igual, salvo para los societarios",
    "descripcion": "El Real Decreto-ley 46/2026 mantiene en 2027 los mismos tramos de cotización. La cuota mínima sube entre 0,65 € y 1,93 € al mes por el MEI. Para los autónomos societarios y los familiares colaboradores sube más: de 448,69 € a 474,10 € al mes. El Congreso lo convalidó el 22 de diciembre de 2026. Falta la orden de cotización de 2027, que puede ajustar alguna cifra.",
