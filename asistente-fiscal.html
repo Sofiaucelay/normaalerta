@@ -168,7 +168,7 @@ textarea::placeholder{color:var(--ink3)}
         <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
       </button>
     </div>
-    <p class="input-nota">NormaAlerta · Respuestas orientativas · Consulta siempre con tu gestor para decisiones importantes</p>
+    <p class="input-nota">NormaAlerta · Respuestas orientativas · Consulta siempre con tu gestor para decisiones importantes<br>🔒 No escribas nombres, NIF ni cuentas bancarias. NormaAlerta no guarda tus consultas; las procesa Anthropic (EE. UU.), que normalmente las borra en un máximo de 30 días. <a href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
   </div>
 
 </div>
@@ -322,7 +322,7 @@ async function enviar(){
   } catch(err){
     quitarTyping();
     historial.pop();
-    agregarMensaje('assistant', (err.status === 429 ? 'Has hecho muchas consultas seguidas. ' : 'Lo siento, ha ocurrido un error al conectar con el asistente (' + (err.message || 'sin detalle') + '). ') + 'Por favor inténtalo de nuevo en unos minutos.');
+    agregarMensaje('assistant', err.aviso || ('Lo siento, ha ocurrido un error al conectar con el asistente (' + (err.message || 'sin detalle') + '). Por favor inténtalo de nuevo en unos minutos.'));
     console.error(err);
   }
 

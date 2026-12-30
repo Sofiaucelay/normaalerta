@@ -183,7 +183,7 @@ Ejemplo: 'En virtud de lo dispuesto en el artículo 93 de la Ley 58/2003, de 17 
         </div>
       </div>
 
-      <p class="input-nota" style="margin-top:.75rem">🔒 El contenido que introduces no se almacena. La consulta se procesa de forma segura y no queda guardada.</p>
+      <p class="input-nota" style="margin-top:.75rem">🔒 <strong>Antes de enviar, tapa o borra tu nombre, NIF, dirección, cuenta bancaria y código CSV:</strong> no hacen falta para entender la carta. Si pegas texto, quitamos automáticamente los NIF e IBAN que detectamos; en las fotos no podemos hacerlo. NormaAlerta no guarda lo que envías. Lo procesa Anthropic (EE. UU.), que normalmente lo borra en un máximo de 30 días. <a href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
       <button class="btn-traducir" id="btn-traducir" onclick="traducir()">
         🔍 Traducir carta al lenguaje humano
       </button>
@@ -479,7 +479,7 @@ async function traducir(){
   } catch(err){
     document.getElementById('resultado-icon').textContent = '❌';
     document.getElementById('resultado-titulo').textContent = 'Error al analizar';
-    document.getElementById('ia-respuesta').innerHTML = '<p>Ha ocurrido un error al conectar con el asistente. Por favor inténtalo de nuevo en unos segundos.</p>';
+    document.getElementById('ia-respuesta').innerHTML = '<p>' + (err.aviso || 'Ha ocurrido un error al conectar con el asistente. Por favor inténtalo de nuevo en unos segundos.') + '</p>';
     console.error(err);
   }
 

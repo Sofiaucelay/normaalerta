@@ -436,7 +436,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         </div>
 
         <div class="info-box ib-green">
-          ✅ <span>Tus datos se usan únicamente para generar el informe y <strong>no se almacenan</strong>. El análisis es confidencial y se procesa en el momento.</span>
+          ✅ <span>Tus datos se usan únicamente para generar el informe y <strong>NormaAlerta no los guarda</strong>. Los procesa Anthropic (EE. UU.), que normalmente los borra en un máximo de 30 días. No escribas nombres, NIF ni cuentas bancarias: no hacen falta. <a href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a></span>
         </div>
 
         <button class="btn-auditar" id="btn-auditar" onclick="generarAuditoria()">
@@ -649,7 +649,7 @@ Analiza todos estos datos y genera el informe JSON siguiendo exactamente el form
     document.getElementById('formulario').style.display = 'block';
     btn.disabled = false;
     setPaso(1);
-    alert('Ha ocurrido un error al generar el informe. Por favor inténtalo de nuevo.');
+    alert(err.aviso || 'Ha ocurrido un error al generar el informe. Por favor inténtalo de nuevo.');
     console.error(err);
   }
 }
