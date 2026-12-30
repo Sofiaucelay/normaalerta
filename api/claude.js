@@ -9,6 +9,9 @@ const MODELO = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 const MAX_TOKENS = 1500;
 const MAX_MENSAJES = 20;
 const MAX_CHARS_TEXTO = 20000;
+const MAX_CHARS_TOTAL = 40000; // suma de todos los mensajes de una petición
+const MAX_BLOQUES = 4;         // bloques por mensaje
+const MAX_IMAGENES = 1;        // imágenes por petición
 const MAX_BYTES_IMAGEN = 5 * 1024 * 1024;
 const TIPOS_IMAGEN = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
@@ -20,6 +23,7 @@ const HERRAMIENTAS = {
 };
 
 // Límite sencillo por IP (en memoria; se reinicia con cada arranque de la función).
+// El límite principal está en el firewall de Vercel (regla "Limite IA y suscripcion").
 const LIMITE_POR_HORA = 30;
 const contador = new Map();
 function limitado(ip) {
@@ -33,15 +37,22 @@ function limitado(ip) {
 
 function validarMensajes(mensajes) {
   if (!Array.isArray(mensajes) || mensajes.length === 0 || mensajes.length > MAX_MENSAJES) return false;
+  let total = 0;
+  let imagenes = 0;
   for (const m of mensajes) {
     if (!m || (m.role !== 'user' && m.role !== 'assistant')) return false;
     if (typeof m.content === 'string') {
       if (m.content.length > MAX_CHARS_TEXTO) return false;
+      total += m.content.length;
     } else if (Array.isArray(m.content)) {
+      if (m.content.length === 0 || m.content.length > MAX_BLOQUES) return false;
       for (const b of m.content) {
+        if (!b) return false;
         if (b.type === 'text') {
           if (typeof b.text !== 'string' || b.text.length > MAX_CHARS_TEXTO) return false;
+          total += b.text.length;
         } else if (b.type === 'image') {
+          imagenes += 1;
           const s = b.source || {};
           if (s.type !== 'base64' || !TIPOS_IMAGEN.includes(s.media_type)) return false;
           if (typeof s.data !== 'string' || s.data.length * 0.75 > MAX_BYTES_IMAGEN) return false;
@@ -53,7 +64,7 @@ function validarMensajes(mensajes) {
       return false;
     }
   }
-  return true;
+  return total <= MAX_CHARS_TOTAL && imagenes <= MAX_IMAGENES;
 }
 
 export default async function handler(req, res) {
