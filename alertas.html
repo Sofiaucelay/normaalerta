@@ -347,6 +347,11 @@
     'Cambio': 'tag-tipo-cambio'
   };
 
+  // Los datos de las alertas se tratan siempre como texto, nunca como código
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   function formatearFecha(fechaStr) {
     if (!fechaStr) return '';
     const [d, m, y] = fechaStr.includes('/') ? fechaStr.split('/') : [];
@@ -368,7 +373,7 @@
       try { host = new URL(a.fuente).hostname.replace(/^www\./, ''); } catch (e) {}
       partes.push(`Fuente oficial: <a href="${url}" target="_blank" rel="noopener">${host || 'ver documento'}</a>`);
     }
-    if (a.comprobado) partes.push(`Comprobado el ${formatearFecha(a.comprobado)}`);
+    if (a.comprobado) partes.push(`Comprobado el ${esc(formatearFecha(a.comprobado))}`);
     return partes.length ? `<div class="alerta-fuente">${partes.join(' · ')}</div>` : '';
   }
 
@@ -401,9 +406,9 @@
     contenido.innerHTML = `<div class="alertas-list">${filtradas.map(a => `
       <article class="alerta-card" id="a-${encodeURIComponent(a.id)}">
         <div class="alerta-tags">
-          <span class="tag ${tipoClase[a.tipo] || 'tag-tipo-cambio'}">${tipoLabel[a.tipo] || a.tipo}</span>
-          <span class="tag tag-area">${a.area}</span>
-          <span class="alerta-fecha">${formatearFecha(a.fecha)}</span>
+          <span class="tag ${tipoClase[a.tipo] || 'tag-tipo-cambio'}">${esc(tipoLabel[a.tipo] || a.tipo)}</span>
+          <span class="tag tag-area">${esc(a.area)}</span>
+          <span class="alerta-fecha">${esc(formatearFecha(a.fecha))}</span>
         </div>
         <h2 class="alerta-titulo">${textoHTML(a.titulo)}</h2>
         <p class="alerta-desc">${textoHTML(a.descripcion)}</p>
