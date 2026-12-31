@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Me Conviene Pasar a SL? Simulador Autónomo vs Sociedad 2026 | NormaAlerta</title>
-  <meta name="description" content="Calcula si te sale rentable montar una SL en lugar de seguir como autónomo. Compara IRPF vs Impuesto de Sociedades con tu sueldo real, dividendos y costes de gestoría 2026.">
-  <meta name="keywords" content="me conviene montar una SL, autónomo o sociedad limitada calculadora, cuándo pasar a SL 2026, simulador autónomo vs sociedad, ahorro fiscal SL autónomo">
+  <title>¿Me Conviene Pasar a SL? Simulador Autónomo vs Sociedad 2027 | NormaAlerta</title>
+  <meta name="description" content="Calcula si te sale rentable montar una SL en lugar de seguir como autónomo. Compara IRPF vs Impuesto de Sociedades con tu sueldo real, dividendos y costes de gestoría 2027.">
+  <meta name="keywords" content="me conviene montar una SL, autónomo o sociedad limitada calculadora, cuándo pasar a SL 2027, simulador autónomo vs sociedad, ahorro fiscal SL autónomo">
   <meta name="author" content="NormaAlerta">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.normaalerta.com/simulador-autonomo-vs-sl.html">
-  <meta property="og:title" content="¿Me Conviene Pasar a SL? Simulador 2026 | NormaAlerta">
+  <meta property="og:title" content="¿Me Conviene Pasar a SL? Simulador 2027 | NormaAlerta">
   <meta property="og:description" content="Calcula si te sale rentable montar una SL en lugar de seguir como autónomo. Resultado al instante.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.normaalerta.com/simulador-autonomo-vs-sl.html">
@@ -113,6 +113,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/cta.js"></script>
+  <script defer src="/js/vigencia.js"></script>
 </head>
 <body>
 <nav>
@@ -293,7 +294,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
             <li>• Contabilidad mercantil completa obligatoria</li>
             <li>• Depósito de cuentas anuales en Registro Mercantil</li>
             <li>• No hay tarifa plana para autónomo societario</li>
-            <li>• Base mínima de cotización más alta (1.424,40 €/mes en 2026)</li>
+            <li>• Base mínima de cotización más alta (<span id="base-soc">1.500,33 €/mes en 2027</span>)</li>
             <li>• Doble imposición si sacas todo como dividendo</li>
           </ul>
         </div>
@@ -354,13 +355,16 @@ function calcular(){
   const gestoria_extra = v('gestoria_extra');
   const reparte = document.getElementById('reparte_dividendos').value;
 
-  // Parámetros 2026: /js/fiscal-2026.js
+  // Parámetros del año en curso: /js/fiscal-2026.js
   const F = window.NA2026;
+  const P = F.vigente();
+  const IS = F.tiposIS(P.ejercicio).micro.map(t => Math.round(t * 100));
+  setText('base-soc', fmt(P.RETA.baseMinSocietario) + '/mes en ' + P.ejercicio);
 
   // ── ESCENARIO AUTÓNOMO ──
   // Cuota SS: tramo según rendimiento computable (beneficio − 7 % de gastos genéricos)
   const tramo_auto = F.tramoReta(F.rendimientoComputableReta(beneficio, 0, false) / 12);
-  const cuota_ss_mes = F.cuotaReta(tramo_auto.baseMin);
+  const cuota_ss_mes = F.cuotaReta(tramo_auto.baseMin, P.ejercicio);
   const cuota_ss_anual = cuota_ss_mes * 12;
 
   // IRPF autónomo: beneficio − cuota SS (deducible) − difícil justificación del año en curso, con mínimo personal
@@ -371,18 +375,18 @@ function calcular(){
   const neto_autonomo = beneficio - cuota_ss_anual - irpf_auto;
 
   // ── ESCENARIO SL ──
-  // Cuota SS societario: base del tramo de su retribución (−3 %), con mínimo de 1.424,40 € en 2026
+  // Cuota SS societario: base del tramo de su retribución (−3 %), con la base mínima de societarios
   const tramo_soc = F.tramoReta(F.rendimientoComputableReta(sueldo_sl, 0, true) / 12);
-  const cuota_ss_soc_anual = F.cuotaReta(Math.max(tramo_soc.baseMin, F.RETA.baseMinSocietario)) * 12;
+  const cuota_ss_soc_anual = F.cuotaReta(Math.max(tramo_soc.baseMin, P.RETA.baseMinSocietario), P.ejercicio) * 12;
 
   // IRPF sobre el sueldo (rendimiento del trabajo, con reducción art. 20 y mínimo personal)
-  const irpf_sueldo = F.irpfAsalariadoAnual(sueldo_sl, cuota_ss_soc_anual, {});
+  const irpf_sueldo = F.irpfAsalariadoAnual(sueldo_sl, cuota_ss_soc_anual, {}, P.ejercicio);
 
   // Beneficio de la sociedad después de pagar el sueldo (el sueldo es gasto deducible)
   const beneficio_sociedad = Math.max(0, beneficio - sueldo_sl);
 
-  // Impuesto de Sociedades 2026: microempresa 19 % hasta 50.000 € y 21 % el resto
-  const is_pagado = F.cuotaISMicro(beneficio_sociedad, 2026);
+  // Impuesto de Sociedades de microempresa: un tipo hasta 50.000 € y otro para el resto
+  const is_pagado = F.cuotaISMicro(beneficio_sociedad, P.ejercicio);
   const beneficio_despues_is = beneficio_sociedad - is_pagado;
 
   // IRPF sobre dividendos (base del ahorro 19/21/23/27/30 %)
@@ -449,7 +453,7 @@ function calcular(){
     <tr><td>Sueldo bruto administrador</td><td>—</td><td>${fmt(sueldo_sl)}</td></tr>
     <tr><td>IRPF (actividad / trabajo)</td><td class="dt-neg">− ${fmt(irpf_auto)}</td><td class="dt-neg">− ${fmt(irpf_sueldo)}</td></tr>
     <tr><td>Beneficio que queda en la sociedad</td><td>—</td><td>${fmt(beneficio_sociedad)}</td></tr>
-    <tr><td>Impuesto de Sociedades (19%-21% en 2026)</td><td>—</td><td class="dt-neg">− ${fmt(is_pagado)}</td></tr>
+    <tr><td>Impuesto de Sociedades (${IS[0]}%-${IS[1]}% en ${P.ejercicio})</td><td>—</td><td class="dt-neg">− ${fmt(is_pagado)}</td></tr>
     <tr><td>IRPF sobre dividendos</td><td>—</td><td class="dt-neg">${reparte === 'si' ? '− ' + fmt(irpf_dividendos) : '0,00 € (no repartido)'}</td></tr>
     <tr><td>Gestoría mercantil extra</td><td>—</td><td class="dt-neg">− ${fmt(gestoria_extra)}</td></tr>
     <tr class="total-row"><td>NETO FINAL</td><td class="dt-pos">${fmt(neto_autonomo)}</td><td class="dt-pos">${fmt(neto_sl)}</td></tr>

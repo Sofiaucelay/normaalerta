@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Autónomo o Asalariado? Comparador Neto Real 2026 | NormaAlerta</title>
-  <meta name="description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2026.">
+  <title>¿Autónomo o Asalariado? Comparador Neto Real 2027 | NormaAlerta</title>
+  <meta name="description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2027.">
   <meta name="keywords" content="autónomo o asalariado qué conviene más, cuánto gana un autónomo vs empleado, comparar sueldo autónomo asalariado, neto autónomo vs neto empleado, diferencia autónomo trabajador cuenta ajena">
   <meta name="author" content="NormaAlerta">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.normaalerta.com/calculadora-autonomo-vs-asalariado.html">
   <!-- Open Graph -->
-  <meta property="og:title" content="¿Autónomo o Asalariado? Comparador Neto Real 2026 | NormaAlerta">
-  <meta property="og:description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2026.">
+  <meta property="og:title" content="¿Autónomo o Asalariado? Comparador Neto Real 2027 | NormaAlerta">
+  <meta property="og:description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.normaalerta.com/calculadora-autonomo-vs-asalariado.html">
   <meta property="og:site_name" content="NormaAlerta">
   <meta property="og:locale" content="es_ES">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="¿Autónomo o Asalariado? Comparador Neto Real 2026 | NormaAlerta">
-  <meta name="twitter:description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2026.">
+  <meta name="twitter:title" content="¿Autónomo o Asalariado? Comparador Neto Real 2027 | NormaAlerta">
+  <meta name="twitter:description" content="Compara cuánto te queda neto siendo autónomo o asalariado con el mismo sueldo. SS, IRPF y cuota incluidos. Qué te conviene más en 2027.">
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
 <style>
@@ -125,6 +125,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/cta.js"></script>
+  <script defer src="/js/vigencia.js"></script>
 </head>
 <body>
 
@@ -142,7 +143,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 <div class="page">
 
   <div class="page-header">
-    <div class="modelo-badge">IRPF · RETA · SS 2026</div>
+    <div class="modelo-badge">IRPF · RETA · SS <span class="na-anio">2027</span></div>
     <h1 class="page-title">¿Me compensa ser <em>autónomo</em><br>o asalariado?</h1>
     <p class="page-subtitle">Compara lo que te quedaría neto en cada caso con tus números reales. Incluye impuestos, cotizaciones, gastos deducibles y prestaciones.</p>
   </div>
@@ -354,17 +355,19 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
   </div>
 
   <div class="info-box" style="margin-top:1rem">
-    ⚠️ <span>Cálculo <strong>orientativo</strong> basado en tramos IRPF 2026 y cotizaciones SS 2026. El IRPF real depende de deducciones adicionales (vivienda habitual, planes de pensión, etc.). Consulta con tu gestor para un análisis personalizado.</span>
+    ⚠️ <span>Cálculo <strong>orientativo</strong> basado en tramos IRPF y cotizaciones SS de <span class="na-anio">2027</span>. El IRPF real depende de deducciones adicionales (vivienda habitual, planes de pensión, etc.). Consulta con tu gestor para un análisis personalizado.</span>
   </div>
 
 </div>
 
 <script src="/js/fiscal-2026.js"></script>
 <script>
-// Parámetros 2026: /js/fiscal-2026.js
+// Parámetros del año en curso: /js/fiscal-2026.js
 const F = window.NA2026;
-// SS trabajador 2026: CC 4,70 + desempleo 1,55 + FP 0,10 + MEI 0,15 = 6,50 %
-const SS_TRAB_PCT = F.RG.trabajador.cc + F.RG.trabajador.desempleoIndef + F.RG.trabajador.fp + F.RG.trabajador.mei;
+const P = F.vigente();
+document.querySelectorAll('.na-anio').forEach(e => { e.textContent = P.ejercicio; });
+// SS trabajador: CC 4,70 + desempleo 1,55 + FP 0,10 + MEI (0,15 en 2026; 0,17 en 2027)
+const SS_TRAB_PCT = P.RG.trabajador.cc + P.RG.trabajador.desempleoIndef + P.RG.trabajador.fp + P.RG.trabajador.mei;
 
 // IRPF anual (escala estatal + autonómica tipo, mínimo personal y familiar)
 // situacion: soltero | soltero_hijos | casado_1ingreso | casado_2ingresos
@@ -384,7 +387,7 @@ function irpfTrabajo(bruto, cotizaciones, situacion, hijos){
   const fam = familiaDe(situacion, hijos);
   const rn = bruto - cotizaciones;
   const base = Math.max(0, rn - 2000 - F.reduccionTrabajo(rn) - fam.conjunta);
-  return Math.max(0, F.cuotaIRPF(base, F.minimoPersonalFamiliar(fam)) - F.deduccionSMI(bruto));
+  return Math.max(0, F.cuotaIRPF(base, F.minimoPersonalFamiliar(fam)) - F.deduccionTrabajo(bruto, P.ejercicio));
 }
 
 function fmt(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
@@ -420,7 +423,7 @@ function calcular(){
   const asal_sit = document.getElementById('asal-situacion').value;
   const asal_hijos = document.getElementById('asal-hijos').value;
 
-  const asal_ss = Math.min(asal_bruto, F.RG.baseMaxima * 12) * SS_TRAB_PCT;
+  const asal_ss = Math.min(asal_bruto, P.RG.baseMaxima * 12) * SS_TRAB_PCT;
   const asal_base = Math.max(0, asal_bruto - asal_ss);
   const asal_irpf = irpfTrabajo(asal_bruto, asal_ss, asal_sit, asal_hijos);
   const asal_neto = asal_bruto - asal_ss - asal_irpf;
@@ -528,7 +531,7 @@ function exportPDF(){
   .tot td{background:#e0f0ea;font-weight:600;color:#0f5235}
   .ftr{margin-top:14px;font-size:10px;color:#8c8b84;text-align:center;border-top:1px solid #edeae0;padding-top:10px}
   @media print{body{padding:20px}}</style></head><body>
-  <div class="hdr"><div><h1>NormaAlerta — Comparativa Autónomo vs Asalariado 2026</h1><p style="font-size:10px;color:#8c8b84">normaalerta.com · Cálculo orientativo</p></div></div>
+  <div class="hdr"><div><h1>NormaAlerta — Comparativa Autónomo vs Asalariado ${P.ejercicio}</h1><p style="font-size:10px;color:#8c8b84">normaalerta.com · Cálculo orientativo</p></div></div>
   <div class="res"><h3>${titulo}</h3><div class="big">${ahorro}</div><small>${ahorro_label}</small></div>
   <div class="grid">
   <div><h2>💼 Autónomo</h2>
@@ -552,7 +555,7 @@ function exportPDF(){
     <tr class="tot"><td>NETO ANUAL</td><td class="r">${asal_neto}</td></tr>
   </table></div>
   </div>
-  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo basado en IRPF 2026 y cotizaciones SS 2026. Consulta con tu gestor para un análisis personalizado.</div>
+  <div class="ftr">Generado con NormaAlerta · normaalerta.com · Cálculo orientativo basado en IRPF y cotizaciones SS de ${P.ejercicio}. Consulta con tu gestor para un análisis personalizado.</div>
   <script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }
