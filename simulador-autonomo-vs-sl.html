@@ -175,7 +175,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       </div>
 
       <div class="info-box blue" style="margin-top:1rem">
-        ℹ️ <span>El <strong>sueldo óptimo</strong> suele rondar los 30.000-41.000€ — lo suficiente para aprovechar los tramos bajos del IRPF sin entrar en los tramos altos (37%-47%). El resto se queda en la sociedad tributando solo al 19-25% del IS.</span>
+        ℹ️ <span>El <strong>sueldo óptimo</strong> suele rondar los 30.000-41.000€ — lo suficiente para aprovechar los tramos bajos del IRPF sin entrar en los tramos altos (37%-47%). El resto se queda en la sociedad tributando solo al <span id="is-min">17</span>-25% del IS.</span>
       </div>
     </div>
   </div>
@@ -359,6 +359,7 @@ function calcular(){
   const F = window.NA2026;
   const P = F.vigente();
   const IS = F.tiposIS(P.ejercicio).micro.map(t => Math.round(t * 100));
+  setText('is-min', IS[0]);
   setText('base-soc', fmt(P.RETA.baseMinSocietario) + '/mes en ' + P.ejercicio);
 
   // ── ESCENARIO AUTÓNOMO ──
