@@ -110,6 +110,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/cta.js"></script>
+  <script defer src="/js/vigencia.js"></script>
 </head>
 <body>
 <nav>
@@ -315,6 +316,9 @@ let modalidad='normal';
 function fmt(n){return (parseFloat(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
 function v(id){return parseFloat(document.getElementById(id)?.value)||0;}
 function set(id,val){const el=document.getElementById(id);if(el)el.textContent=fmt(val);}
+
+// En plazo del 4T de 2026, la página se abre ya en el 4T (el trimestre cambia los gastos de difícil justificación)
+if(window.NA2026 && NA2026.esPlazo4T2026()) document.getElementById('periodo').value='4T';
 
 function setModalidad(m,btn){
   modalidad=m;

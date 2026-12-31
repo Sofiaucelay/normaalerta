@@ -161,6 +161,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/cta.js"></script>
+  <script defer src="/js/vigencia.js"></script>
 </head>
 <body>
 
@@ -441,17 +442,18 @@ function calcular(){
 
   facturacionNecesaria = facturacion;
 
-  // Coherencia con la cuota de autónomo 2026: el tramo depende del rendimiento neto
+  // Coherencia con la cuota de autónomo del año en curso: el tramo depende del rendimiento neto
   // (rendimiento + cuotas, menos un 7 % de gastos genéricos; art. 308 LGSS)
   const avisoReta = document.getElementById('aviso-reta');
   if (window.NA2026 && avisoReta) {
     const F = window.NA2026;
+    const P = F.vigente();
     const rdtoReta = F.rendimientoComputableReta((facturacion - gastos - ss) * 12, ss * 12, false) / 12;
     const tramo = F.tramoReta(rdtoReta);
-    const cuotaMin = F.cuotaReta(tramo.baseMin);
+    const cuotaMin = F.cuotaReta(tramo.baseMin, P.ejercicio);
     if (ss > 0 && ss + 0.5 < cuotaMin) {
       avisoReta.style.display = 'block';
-      avisoReta.innerHTML = `⚠️ Con esta facturación tu rendimiento para la Seguridad Social sería de unos ${fmt(rdtoReta)} al mes (tramo ${tramo.num} de 2026), y la cuota mínima de ese tramo es de ${fmt(cuotaMin)}. Has puesto ${fmt(ss)}: sube la cuota para que el cálculo sea realista (salvo que tengas tarifa plana u otra bonificación).`;
+      avisoReta.innerHTML = `⚠️ Con esta facturación tu rendimiento para la Seguridad Social sería de unos ${fmt(rdtoReta)} al mes (tramo ${tramo.num} de ${P.ejercicio}), y la cuota mínima de ese tramo es de ${fmt(cuotaMin)}. Has puesto ${fmt(ss)}: sube la cuota para que el cálculo sea realista (salvo que tengas tarifa plana u otra bonificación).`;
     } else { avisoReta.style.display = 'none'; }
   }
 

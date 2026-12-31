@@ -79,7 +79,9 @@
     }
     return TRAMOS_RETA[TRAMOS_RETA.length - 1];
   }
-  function cuotaReta(base) { return round2((base || 0) * RETA.tipo); }
+  function cuotaReta(base, ejercicio) {
+    return round2((base || 0) * (parseInt(ejercicio, 10) === 2027 ? RETA_2027 : RETA).tipo);
+  }
 
   /* ---------------- Régimen General ---------------- */
   const RG = {
@@ -203,13 +205,17 @@
     return Math.max(0, 1033.58 - 0.2 * (ri - 18004));
   }
 
+  function deduccionTrabajo(ri, ejercicio) {
+    return parseInt(ejercicio, 10) === 2027 ? deduccionSMI2027(ri) : deduccionSMI(ri);
+  }
+
   /* IRPF anual de un asalariado (declaración) */
-  function irpfAsalariadoAnual(brutoAnual, cotizacionesAnuales, familia) {
+  function irpfAsalariadoAnual(brutoAnual, cotizacionesAnuales, familia, ejercicio) {
     const rnPrevio = Math.max(0, brutoAnual - cotizacionesAnuales - 2000);
     const red = reduccionTrabajo(brutoAnual - cotizacionesAnuales);
     const base = Math.max(0, rnPrevio - red);
     const cuota = cuotaIRPF(base, minimoPersonalFamiliar(familia));
-    return Math.max(0, cuota - deduccionSMI(brutoAnual));
+    return Math.max(0, cuota - deduccionTrabajo(brutoAnual, ejercicio));
   }
   /* IRPF anual de un autónomo sobre su rendimiento neto (ya descontada cuota SS) */
   function irpfActividadAnual(rendimientoNeto, familia) {
@@ -335,6 +341,22 @@
     retenciones: { '1T': '20 de abril', '2T': '20 de julio', '3T': '20 de octubre', '4T': '20 de enero' }, // 111 y 115
   };
 
+  /* ---------------- Ejercicio en curso ---------------- */
+  // Primer y último año con cifras en este archivo. Al añadir 2028: nuevo bloque *_2028, ULTIMO_EJERCICIO y vigente().
+  const ULTIMO_EJERCICIO = 2027;
+  // Parámetros del año en curso para las herramientas que no dejan elegir año (cambian solas el 1 de enero).
+  function vigente(fecha) {
+    const y = Math.min(ULTIMO_EJERCICIO, Math.max(2026, (fecha || new Date()).getFullYear()));
+    return y === 2027
+      ? { ejercicio: y, RETA: RETA_2027, RG: RG_2027, SMI: SMI_2027 }
+      : { ejercicio: y, RETA: RETA, RG: RG, SMI: SMI };
+  }
+  // Del 1 de enero al 1 de febrero de 2027 lo que se presenta es el 4T de 2026
+  function esPlazo4T2026(fecha) {
+    const d = fecha || new Date();
+    return d >= new Date(2026, 11, 15) && d < new Date(2027, 1, 2);
+  }
+
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
   const API = {
@@ -342,13 +364,13 @@
     RETA, RETA_2027, rendimientoComputableReta, tramoReta, cuotaReta,
     RG, RG_2027, solidaridadMensual, SMI, SMI_2027, MEI_2027,
     ESCALA_GENERAL, ESCALA_AHORRO, aplicarEscala, MINIMOS, minimoPersonalFamiliar,
-    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027,
+    cuotaIRPF, cuotaAhorro, reduccionTrabajo, deduccionSMI, deduccionSMI2027, deduccionTrabajo,
     irpfAsalariadoAnual, irpfActividadAnual, tipoRetencionNomina, LIMITES_RETENCION,
     IS, tiposIS, cuotaISMicro,
     INTERES_DEMORA, INTERES_LEGAL, recargoExtemporaneo, PLAZOS,
     parseFecha, sumarMeses, diasEntre, recargoPorFechas,
     SANCION_198, REDUCCION_CONFORMIDAD, REDUCCION_PRONTO_PAGO, sancion198,
-    gdj, GDJ_POR_EJERCICIO,
+    gdj, GDJ_POR_EJERCICIO, vigente, esPlazo4T2026, ULTIMO_EJERCICIO,
     PAGO_FRACCIONADO_130: 0.20,              // art. 110 RIRPF
     TIPOS_IVA: [0.21, 0.10, 0.04, 0],
     round2,
