@@ -77,6 +77,9 @@ with sync_playwright() as p:
         g = abrir('calculadora-autonomo-vs-asalariado.html', fecha)
         g.fill('#asal-bruto', '30000')
         comprobar(f'asalariado SS {fecha}', abs(num(g.inner_text('#s-ss'))), ss)
+        comprobar(f'asalariado texto SS {fecha}', ('6,50%' if fecha < '2027' else '6,52%') in g.inner_text('body'), True)
+        g.wait_for_selector('#na-vigencia')
+        comprobar(f'asalariado aviso de año {fecha}', g.inner_text('#na-vigencia')[:15].strip(), 'Cifras de ' + fecha[:4])
         g.close()
 
     # SL: beneficio 60.000, sueldo 30.000. IS 2026: 30.000 x 19 % = 5.700; 2027: x 17 % = 5.100

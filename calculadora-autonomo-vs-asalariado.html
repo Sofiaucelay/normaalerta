@@ -174,7 +174,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
         <div class="field">
           <label>Cuota autónomo mensual (RETA)</label>
           <input type="number" id="aut-cuota" value="320" min="80" step="10" oninput="calcular()">
-          <span class="input-note">Mín. 88,64 € (tarifa plana de 80 € más MEI) · Usa nuestra calculadora de cuota</span>
+          <span class="input-note">Mín. <span class="na-tp">89,60</span> € (tarifa plana de 80 € más MEI) · Usa nuestra calculadora de cuota</span>
         </div>
         <div class="divider-label">Situación personal</div>
         <div class="field">
@@ -296,7 +296,7 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
       </div>
       <div class="comp-body">
         <div class="comp-row"><span class="cr-label">Salario bruto anual</span><span class="cr-val" id="s-bruto">—</span></div>
-        <div class="comp-row"><span class="cr-label">− SS trabajador (6,50%)</span><span class="cr-val negativo" id="s-ss">—</span></div>
+        <div class="comp-row"><span class="cr-label">− SS trabajador (<span class="na-ss">6,52</span>%)</span><span class="cr-val negativo" id="s-ss">—</span></div>
         <div class="comp-row"><span class="cr-label">= Base liquidable IRPF</span><span class="cr-val" id="s-base">—</span></div>
         <div class="comp-row"><span class="cr-label">− IRPF estimado</span><span class="cr-val negativo" id="s-irpf">—</span></div>
         <div class="comp-row"><span class="cr-label">Vacaciones (22 días/año)</span><span class="cr-val" style="color:var(--green-dark)">✓ Incluidas</span></div>
@@ -366,8 +366,11 @@ nav{background:var(--ink);padding:0 2rem;height:56px;display:flex;align-items:ce
 const F = window.NA2026;
 const P = F.vigente();
 document.querySelectorAll('.na-anio').forEach(e => { e.textContent = P.ejercicio; });
+const dosDec = n => n.toFixed(2).replace('.', ',');
+document.querySelectorAll('.na-tp').forEach(e => { e.textContent = dosDec(P.RETA.tarifaPlana); });
 // SS trabajador: CC 4,70 + desempleo 1,55 + FP 0,10 + MEI (0,15 en 2026; 0,17 en 2027)
 const SS_TRAB_PCT = P.RG.trabajador.cc + P.RG.trabajador.desempleoIndef + P.RG.trabajador.fp + P.RG.trabajador.mei;
+document.querySelectorAll('.na-ss').forEach(e => { e.textContent = dosDec(SS_TRAB_PCT * 100); });
 
 // IRPF anual (escala estatal + autonómica tipo, mínimo personal y familiar)
 // situacion: soltero | soltero_hijos | casado_1ingreso | casado_2ingresos
@@ -549,7 +552,7 @@ function exportPDF(){
   <table>
     <tr><th>Concepto</th><th class="r">Importe</th></tr>
     <tr><td>Salario bruto anual</td><td class="r">${document.getElementById('s-bruto').textContent}</td></tr>
-    <tr><td>− SS trabajador (6,50%)</td><td class="r">${document.getElementById('s-ss').textContent}</td></tr>
+    <tr><td>− SS trabajador (${dosDec(SS_TRAB_PCT * 100)}%)</td><td class="r">${document.getElementById('s-ss').textContent}</td></tr>
     <tr><td>= Base IRPF</td><td class="r">${document.getElementById('s-base').textContent}</td></tr>
     <tr><td>− IRPF</td><td class="r">${document.getElementById('s-irpf').textContent}</td></tr>
     <tr class="tot"><td>NETO ANUAL</td><td class="r">${asal_neto}</td></tr>
